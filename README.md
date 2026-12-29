@@ -60,7 +60,7 @@ Return to **Mods → Edit** whenever you want to change the sound. **Save change
 
 Click **Notes** and select Skuller. Bright faces belong to the selected track. Faded faces show what the other melodic tracks are playing. Click an empty cell to add a note, drag right to sustain a supported sound, and right-click to erase. Click **Code** to hear the result on stage.
 
-![Piano roll with Skuller selected, repeated notes across four bars and background tracks in violet.](docs/images/notes.png)
+![Skuller's arpeggio in Notes with the other tracks dimmed in the background.](docs/images/notes.png)
 
 Try a one-bar rhythm. Save your current work, click **Edit**, replace the text with this example, then press **Ctrl + Enter**.
 
@@ -79,13 +79,13 @@ The first line under the track puts a kick on steps 0, 4, 8 and 12. Change the f
 > [!TIP]
 > **Save** downloads a portable `.kaplay` text file. Local drafts belong to the current browser. Editing notes regenerates the source, so save a copy first if your comments or hand-written phrases matter.
 
-## <img src="assets/sprites/ghostiny.png" width="25" alt=""> Add a character
+## <img src="assets/sprites/markool.png" width="25" alt=""> Add characters and instruments
 
 Open **Mods** from Code or Notes. Click **Listen** to watch Hulda bark or Brean shiver. Install a pack and close the panel. In Notes, the new character pops into view with a gold highlight. You can scroll through the cast without moving the piano roll.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/packs.png" alt="Mod gallery with Listen, Install and Download JSON controls for Hulda and Brean"></td>
+<td width="50%" valign="top"><img src="docs/images/packs.png" alt="Mod gallery with Hulda, Brean and Shards Synth"></td>
 <td width="50%" valign="top"><img src="docs/images/builder.png" alt="Create mod screen with Luma, a triangle voice and four sound controls"></td>
 </tr>
 <tr>
@@ -94,11 +94,21 @@ Open **Mods** from Code or Notes. Click **Listen** to watch Hulda bark or Brean 
 </tr>
 </table>
 
+### Try Shards Synth with Markool
+
+<img align="right" width="300" src="docs/images/shards.png" alt="Editing the glass instrument in Shards Synth with Markool selected for playback">
+
 **Markool** keeps the original voice. Use `track markool kaplay` in new songs.
 Older songs using `cool-mark` still open in Code and Notes.
 
 Choose **Character mod**, **Instrument pack** or **Character pack** in the
-visual builder. For the six Shards instruments, open **Mods → Install Shards Synth**.
+visual builder. To try the six bundled Shards instruments:
+
+1. Open **Mods → Install Shards Synth**.
+2. Click **Edit** beside `shards-synth` and select **Instrument · glass**.
+3. Choose **Markool** under **Preview with** and click **Listen**.
+4. Adjust **Reverb**, listen again and click **Save changes**. Use
+   `track markool glass` in Code to play the edited sound.
 
 If a song reports an unknown instrument, use **Mods → Import JSON** to install
 the pack supplied with the song. [Check which pack you need](MODS.md#missing-instruments).
@@ -106,6 +116,8 @@ the pack supplied with the song. [Check which pack you need](MODS.md#missing-ins
 [Build your first mod](MODS.md) · [Luma example](mods/luma.json) · [Hulda](mods/hulda.json) · [Brean](mods/brean.json)
 
 Send the JSON alongside any song that uses it. The recipient should install the pack before opening the song.
+
+<br clear="both">
 
 ## <img src="assets/sprites/config.png" width="25" alt=""> Work on the editor
 

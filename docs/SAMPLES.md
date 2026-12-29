@@ -6,7 +6,7 @@
 
 A pencil tap makes a good first instrument. Record a single tap with a little silence on either side. Save it as WAV or MP3. Everything happens in your browser, including decoding and playback.
 
-<img align="right" width="370" src="images/sampler.png" alt="Frostbite in the editor. Yellow handles mark 0.100–1.723 seconds on a mint waveform. Pitch is down three semitones and Loop on hold is enabled.">
+<img align="right" width="370" src="images/sampler.png" alt="Frostbite with Bean's voice loaded. Yellow handles select the full waveform and pitch is unchanged.">
 
 ## From tap to track
 

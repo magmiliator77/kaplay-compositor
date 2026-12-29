@@ -49,7 +49,7 @@ the whole pack.
 
 ## Included packs
 
-<img width="400" src="docs/images/packs.png" alt="Listen to and install the two bundled packs">
+<img width="400" src="docs/images/packs.png" alt="Listen to and install Hulda, Brean and Shards Synth">
 
 In either view, open **Mods** and click **Install Hulda** for a short pitched dog bark. Select Hulda in Notes or use `track hulda kaplay`. Each note triggers one bark. Use separate notes for multiple barks. The `bark` waveform has a fixed envelope and accepts gain and reverb.
 
