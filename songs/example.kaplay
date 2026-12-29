@@ -1,0 +1,38 @@
+// KAPLAY Compositor - an original boss theme
+//   step  note  length         16 steps = 1 bar
+//   a-b/n note  length         repeat every n steps
+//   a-b   n1 n2 n3             one note per step, cycling
+//   seq step  note:len ...     a phrase   _ = rest
+//   E3+B3 = chord    K S H = kick snare hat
+bpm 150
+steps 64
+
+track gigagantrum guitar
+  seq 0   E3+B3:3 _:3 E3+B3:2 _:2 E3+B3:2 _:4
+  seq 16  C3+G3:3 _:3 C3+G3:2 _:2 C3+G3:2 _:4
+  seq 32  D3+A3:3 _:3 D3+A3:2 _:2 D3+A3:2 _:4
+  seq 48  B2+F#3:3 _:3 B2+F#3:2 _:2 B2+F#3:6
+
+track bean bass
+  0-14/2   E2 1
+  16-30/2  C2 1
+  32-46/2  D2 1
+  48-62/2  B1 1
+
+track bag drums
+  0-56/8   K
+  4-60/8   S
+  0-62/2   H
+  60-63    S S S S
+
+track skuller arp
+  0-15   E5 B4 G4 B4
+  16-31  E5 C5 G4 C5
+  32-47  F#5 D5 A4 D5
+  48-63  F#5 D#5 B4 D#5
+
+track mark lead
+  seq 0   B4:2 E5:2 G5 F#5 E5:2 D5 E5 B4:2 G4:2 A4:2
+  seq 16  C5:3 B4 G4:2 E5:2 E5 D5 C5:2 B4:2 G4:2
+  seq 32  A4:2 D5:2 F#5 E5 D5:2 A5:3 G5 F#5:2 E5:2
+  seq 48  D#5:2 F#5:2 B5:4 A5 G5 F#5:2 D#5:2 B4:2

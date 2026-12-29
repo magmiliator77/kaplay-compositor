@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "luma",
+  "instruments": [
+    {
+      "id": "luma-tone",
+      "wave": "triangle",
+      "gain": 0.14,
+      "reverb": 0.2,
+      "attack": 0.02,
+      "release": 0.24
+    }
+  ],
+  "characters": [
+    {
+      "id": "luma",
+      "sprite": "ghostiny",
+      "voice": "luma-tone"
+    }
+  ]
+}

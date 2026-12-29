@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "brean",
+  "instruments": [
+    {
+      "id": "shiver",
+      "wave": "freezing",
+      "gain": 0.29
+    }
+  ],
+  "characters": [
+    {
+      "id": "brean",
+      "sprite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAA6CAYAAAADZ1FRAAAAAXNSR0IArs4c6QAAA1FJREFUaIHdm01uMjEMhg3qAegBKtotSD0H2y57CaRykFbqJViy7Tk+adgC4gBwA7qoQkPGdmzHCeV7pUrAZJI8seP8dgB/UOPR5BR/3x3XA8/8XTPzUAocywu+KjQHYJUH+J1HRWLVAPWWi6VrgG4P3fnz4/2097zE4sXQtYGDMHAAG7zZvaWw82UfwKLtoUPBx6PJSQuubiUJrAfoYtb/jbJ2kBReBZ0D9rJq0NMU4OXh5/NqD7DpAD5fy8HF0BywN2zQU8K3iYqh4N2grwEMwEMHYfA58Cw0BVwTNkgCDaAHH3KFXhMY4BKSAqbEeSfZGjWAY4tg+YTnljI0fRyFzgFrK0dVKH4/TeMFLoKWAnuIg9a8G0sCLpqR1ejDaZ7zZacCL/GMi0CGWbkFsEdZXJdLudjonbqfl2tT+ZTmL33/DM2FeM9+TOXp2aA5a5OWlroatgy0pLG8xz3n6j8E0K+Jt4fu/Kd5R1uGNR3lNYETtXSrGVdQWkmrZ0jFBjJKj/fT7NoWe6e1KOMNS7Z7pPC1GggrP9ftxqPJSWTplmN1kMWbYlhs5yWoB11j4pDLq2YMwfJW9en5siuuYK1G1QQ/026odqEgBbIuarD8V3s6/SANZK2HK06SJWms0I8DcNh4SPNxP9bxlNYAnHVjkdCh1d6/VOVWmaenKvXGnnsD4EEhB98CNlYKnm4iAtDuLY7e3LjXGlhSJgUMADDE9pCkfUNSeE1Zyt4d14OiQEYVWnPBQM3SNt2vi+e2i0no1f73HAlAH9AoxZWWHMmGNJIpaQpLGYW1NOfmnGtpFgweaTBxu6KmpeWt6+ahF7P+yJLb+3aD1mwfSfa+sDTpb9KlZCr3aagXuCavWOITjt1xjc7MNMICTsnQZQlgixnApyAdaum35yl8/Csfa6+xL5YKm3yJ+7THqaKXqM0M6UxSFcgw8GvCx5CaqbM6kGEHZdwBe4kkDaqBDTJH79zBfAsPiOfbGhWP056nmZayLXIbp3P3SbzLKFGVPbJa90cwxcPr27PsnSYbg7Xdn4Kl7pKZoeMM/+LFdu7y3MWDtPKc21CZ1m4ASWOrrklqKiy5eFraAJYyTBdiJRX1/peh1lKP07cODKC8Jvk/AAMAfAOvgOPxEnsRagAAAABJRU5ErkJggg==",
+      "voice": "shiver"
+    }
+  ]
+}

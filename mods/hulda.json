@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "hulda",
+  "instruments": [
+    {
+      "id": "bark",
+      "wave": "bark",
+      "gain": 0.22,
+      "reverb": 0.08
+    }
+  ],
+  "characters": [
+    {
+      "id": "hulda",
+      "sprite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABACAYAAACndwGZAAAAAXNSR0IArs4c6QAAA4BJREFUeJztnE1qWzEQx8chB0hOEC+8CDEYXHqE3qDQVY+XVaA3yBFKCwWHLrKwTxDfIF2Jqsp8a0ZPtP1DFvF7b0bz82j0YdkA/4VqtXQDonVzdfda/386P7liZB9qnbSyOpXs9fqh7HvgkA9YgpAce4FY/EW/iejNnkA8je1R7U/rxwInPJjT+WmVCUTj6/OHTwAAcP/4gD6jsf3HTZyTVphTjSh7lKx+WvteOGw6aoLQNtwKpNX35x8AAHA4/jT78MBZAfihcI49digVKEUYHMlP20YXmAgo2/Ut+9x+s1PZb6EUWeGEgClBSY33QqlF+aCA1MLgUL6xezk4aFVvjWONx6BYgFD2NUBqZcG50BjVNNYLpdgvf1ZZ/GL3UlOLN2AoeRu+hLiRSwtHDaZoRjg92VrUwjGDAZgTTisqa7hsquG4wMwoTdZwUIoKnMv+Jv12GpHSkg9Kkm8NlKKbq7tXd8ZkQ2glBYZdL69Rw7R5HkOphdE6lK5T90myvNsaSVskp/PTyrxFUAdFgdEGElUXLNJuO5i7kieluXu5+7Frx5eD2n4ry0aVq8ZIAXnsaV6joGhgWbc234xKlAGpy1Hd4vhygPX1VmyIZlRbX29dGePZDL+oH+IMaIxrs0gTHAUJg0yBl0YeTpfFgOdhSZZ3d/TwLylk5iu9uy0gTdfi7I6QOVOk/RtPUdYCsNru6QndYLCgLAFEZYV1h05SyiJSG2xmV+mtm2mray7o7foWvb7f7NSb5NkKW11j8m6K7ze7xfd8ujMmYgY8S5bUMoPJmvPMppAaE70CBlg+i1xg/oWsCRuVerKGKrRLZo0bzKisWQpO6Dwmo9YspS4wf3PWhM98s7JmNJxuMFFZo5npjoSTslbKrDWj4ISslbDTk9GfTEYcUrIoLGOwLhWROfePD+wZv6zsDO1K0aOU98hshNJPO4yY22B1p/cQdjgYb5fqLaoRx2ZrpWRMVL3RBBsNpCitK42AkwUFILnGaOFI3SgTAKX04kvBsWZPCycb1rANJ26UiArSeiye0xRgankh9Xw3CdMQMNY5RcR3mnonm+lgMChf3r0HAICP376abNXAuFlxxAw8FQwHpcgKR1LUsmQomBZKrQhAkWu1KU6GzwYFYIEao+lK2q8qZ+45L1J8Oc3yYd5Uw/UsUAAmmuDNBAVg8K+BRP4oRbZ+AX+YGiyXoEJ8AAAAAElFTkSuQmCC",
+      "voice": "bark"
+    }
+  ]
+}
