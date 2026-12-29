@@ -41,12 +41,13 @@ function createMods(entries, instrumentNames) {
       for (const inst of instruments) {
         unique(inst.id, reserved);
         local.add(inst.id);
-        check(["sine","triangle","square","sawtooth","chatter","freezing","bark"].includes(inst.wave), "Invalid waveform.");
+        check(["sine","triangle","square","sawtooth","chatter","freezing","bark","sample"].includes(inst.wave), "Invalid waveform.");
         const { attack = 0.005, release = 0.1, gain = 0.12, reverb = 0 } = inst;
         for (const [value, min, max, label] of [[attack,.001,1,"attack"],[release,.001,2,"release"],[gain,.001,.3,"gain"],[reverb,0,1,"reverb"]]) {
           check(Number.isFinite(value) && value >= min && value <= max, "Invalid " + label);
         }
-        voices.set(inst.id, Object.freeze({ wave: inst.wave, attack, release, gain, reverb }));
+        voices.set(inst.id, Object.freeze({ wave: inst.wave, attack, release, gain, reverb,
+          ...(inst.wave === "sample" ? Sample.validate(inst) : {}) }));
       }
       for (const { id, sprite, voice } of characters) {
         unique(id, chars);
@@ -60,7 +61,7 @@ function createMods(entries, instrumentNames) {
   }
   function replace(list, persist = true) {
     const data = JSON.stringify(list);
-    check(data.length <= 200000, "Pack collection is too large.");
+    check(data.length <= 4000000, "Pack collection is too large.");
     const { voices, additions } = compile(list);
     if (persist) localStorage.setItem(key, data);
     for (const id of Object.keys(entries)) if (!Object.hasOwn(builtins, id)) delete entries[id];
@@ -83,10 +84,23 @@ function createMods(entries, instrumentNames) {
     }
     catch (e) { warning = "Could not restore packs. " + e.message; }
   }
-  async function install(text) {
-    check(text.length <= 65536, "Maximum pack size is 64 KiB.");
+  function limit(pack) {
+    return pack.instruments?.some?.(i => i?.wave === "sample") ? 768 : 64;
+  }
+  function candidate(pack, original) {
+    if (!original) return [...packs, pack];
+    const index = packs.findIndex(p => p.id === original.id);
+    check(index >= 0 && JSON.stringify(packs[index]) === JSON.stringify(original), "Pack changed. Reopen it before saving.");
+    check(pack.id === original.id && pack.characters?.length === 1 && pack.instruments?.length === 1 &&
+      pack.characters[0].id === original.characters[0].id && pack.instruments[0].id === original.instruments[0].id,
+      "Keep the original IDs when updating a pack.");
+    return packs.map((p, i) => i === index ? pack : p);
+  }
+  async function install(text, original = null) {
+    check(text.length <= 768 * 1024, "Maximum pack size is 768 KiB.");
     const pack = JSON.parse(text);
-    compile([...packs, pack]);
+    check(text.length <= limit(pack)*1024, "Maximum pack size is 64 KiB without samples.");
+    compile(candidate(pack, original));
     for (const { sprite } of pack.characters || []) {
       if (sprite.startsWith("data:")) {
         const img = new Image();
@@ -94,7 +108,7 @@ function createMods(entries, instrumentNames) {
         await img.decode();
       }
     }
-    replace([...packs, pack]);
+    replace(candidate(pack, original));
     return pack.id;
   }
   function remove(id, sources) {
@@ -111,9 +125,9 @@ function createMods(entries, instrumentNames) {
     replace(packs.filter(p => p !== pack));
   }
   function validate(pack) {
-    check(JSON.stringify(pack, null, 2).length <= 65536, "Use a smaller PNG. Maximum pack size is 64 KiB.");
+    check(JSON.stringify(pack, null, 2).length <= limit(pack)*1024, "Maximum pack size is " + limit(pack) + " KiB.");
     compile([pack]);
   }
-  return Object.freeze({ validate, sprites: Object.freeze(Object.keys(builtins)), restore, install, remove, sound: id => sounds.get(id),
+  return Object.freeze({ validate, limit, has: id => packs.some(p => p.id === id), sprites: Object.freeze(Object.keys(builtins)), restore, install, remove, sound: id => sounds.get(id),
     list: () => JSON.parse(JSON.stringify(packs)), get warning() { return warning; } });
 }

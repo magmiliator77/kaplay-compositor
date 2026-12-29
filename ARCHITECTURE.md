@@ -1,8 +1,19 @@
+![Under the hood](docs/images/engine.png)
+
 # Extending KAPLAY Compositor
 
 ## Runtime packs
 
 Start with [MODS.md](MODS.md). The panel in js/mod-panel.js uses js/mods.js to validate, persist and install data before refreshing the editor. Startup restores packs before songs.
+
+### From a recording to a note
+
+1. `js/sample-editor.js` owns the draft and waveform peaks. A generation counter ignores stale file reads when the editor closes.
+2. `Sample.read` in `js/sample.js` decodes at 22,050 Hz, mixes to mono and stores PCM separately from trim and pitch. Only cropping rewrites the PCM.
+3. `js/mods.js` validates the proposed collection and checks the original pack and IDs before replacement. Saving creates new preset objects.
+4. `Sample.playNote` caches a faded selection per preset in a WeakMap. Each note gets a fresh source and gain envelope. Both views use C4 as the reference speed.
+
+See the [pack schema](MODS.md#sample-instruments) and [listening guide](docs/SAMPLES.md).
 
 ## Adding a built-in character
 

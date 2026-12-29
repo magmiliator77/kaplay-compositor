@@ -4,14 +4,14 @@ import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 
 function load(extra = "") {
-  const context = vm.createContext({});
+  const context = vm.createContext({ atob, btoa });
   vm.runInContext("globalThis.window = globalThis", context);
-  for (const name of ["sound-engine", "mods", "characters", "parser", "grid", "history", "play-event", "clock"]) {
+  for (const name of ["sound-engine", "sample", "mods", "characters", "parser", "grid", "history", "play-event", "clock"]) {
     let source = readFileSync(new URL("../js/" + name + ".js", import.meta.url), "utf8");
     if (name === "characters") source = source.replace("const entries = {", "const entries = {" + extra);
     vm.runInContext(source, context, { filename: name });
   }
-  return vm.runInContext("({Characters, SongGrid, parse, createGridHistory, playEvent, AudioClock, window})", context);
+  return vm.runInContext("({Characters, SongGrid, parse, createGridHistory, playEvent, AudioClock, Sample, window})", context);
 }
 const { Characters, SongGrid, parse, createGridHistory } = load();
 const grid = text => SongGrid.normalizeComp(SongGrid.fromSong(parse(text)));
@@ -231,5 +231,39 @@ test("the builder example validates without installing and round-trips after ins
   const grid = app.SongGrid.normalizeComp(app.SongGrid.fromSong(song));
   assert.equal(app.parse(app.SongGrid.toCode(grid)).tracks[0].events[0].len, 4);
   assert.throws(() => app.Characters.mods.validate({...pack, id: "Bad ID"}), /Invalid/);
-  assert.throws(() => app.Characters.mods.validate({...pack, extra: "x".repeat(65536)}), /smaller PNG/);
+  assert.throws(() => app.Characters.mods.validate({...pack, extra: "x".repeat(65536)}), /64 KiB/);
+});
+
+test("PCM trim is non-destructive until cropped and validates frame boundaries", () => {
+  const { Sample } = load();
+  const data = Float32Array.from({ length: 2000 }, (_, i) => Math.sin(i / 12));
+  const s = { pcm: Sample.encode(data), start: 130, end: 600, tune: 3, loop: true, reverse: false };
+  assert.equal(Sample.decode(s.pcm).length, 2000);
+  const cropped = Sample.crop(Sample.validate(s));
+  assert.equal(Sample.decode(cropped.pcm).length, 470);
+  assert.ok(Math.abs(Sample.decode(cropped.pcm)[0] - data[130]) < .001);
+  for (const bad of [{start:-1},{end:2050},{end:131},{tune:25},{loop:2},{pcm:"https://bad"}])
+    assert.throws(() => Sample.validate({...s, ...bad}));
+});
+
+test("sample edits keep track IDs, restore local data and reject stale edits", async () => {
+  const app = withStorage();
+  const { Characters, Sample } = app;
+  const pack = JSON.parse(demo);
+  const voice = pack.instruments[0];
+  Object.assign(voice, { wave: "sample", pcm: Sample.encode(new Float32Array(40000)), start: 0, end: 40000, tune: 0, loop: false, reverse: false });
+  await Characters.mods.install(JSON.stringify(pack));
+  const track = { char: pack.characters[0].id, inst:"kaplay" };
+  assert.equal(Characters.canHold(track),false);
+  const original = Characters.mods.list()[0];
+  voice.loop = true;
+  voice.tune = -5;
+  await Characters.mods.install(JSON.stringify(pack), original);
+  assert.equal(Characters.canHold(track),true);
+  await assert.rejects(Characters.mods.install(JSON.stringify(pack), original), /changed/);
+  const second = load();
+  second.window.localStorage = app.window.localStorage;
+  second.Characters.mods.restore();
+  assert.equal(second.Characters.mods.sound(voice.id).tune,-5);
+  assert.equal(second.Characters.mods.sound(voice.id).pcm,voice.pcm);
 });

@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://magma777.itch.io/kaplay-compositor">Play the itch.io beta</a> ·
   <a href="docs/PLAY.md">First song</a> ·
+  <a href="docs/SAMPLES.md">Sample lab</a> ·
   <a href="MODS.md">Make a mod</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -27,6 +28,27 @@ Open [localhost:8000](http://localhost:8000) on a desktop browser. Click **Run**
 ![Code view playing the bundled example. The highlighted phrases on the left correspond to five characters on the stage.](docs/images/code.png)
 
 **Want a single offline file?** Run `npm run build` and open `dist/index.html`. The build embeds the scripts, styles, artwork and voice samples. The source `index.html` needs the development server.
+
+[![Sample lab with Bean and Brean](docs/images/samples.png)](docs/SAMPLES.md)
+
+## Turn a recording into an instrument
+
+<img align="right" width="280" src="docs/images/sampler.png" alt="A loaded clip with trim, pitch, loop and envelope controls">
+
+Give Bean a pencil tap or record a voice for your own sprite. Start in **Code → Mods → Create mod → Load WAV / MP3**.
+
+1. Choose a clip up to ten seconds long.
+2. Move the yellow markers with **Start** and **End**. Press **Listen**.
+3. Try **Reverse** for a swell or **Loop on hold** for a sustained note.
+4. Click **Install mod**, then play the character in **Notes**.
+
+Return to **Mods → Edit** whenever you want to change the sound. **Save changes** keeps your existing tracks linked.
+
+**Sharing a clip?** Use **Keep selection** to discard audio outside the markers before downloading the JSON.
+
+[Follow the illustrated recording guide →](docs/SAMPLES.md)
+
+<br clear="right">
 
 ## <img src="assets/sprites/skuller.png" width="28" alt=""> Draw notes or type them
 

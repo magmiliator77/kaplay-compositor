@@ -16,6 +16,13 @@
       const chars = (pack.characters || []).map(c => c.id).join(", ");
       const sounds = (pack.instruments || []).map(i => i.id).join(", ");
       row.textContent = pack.id + (chars ? " · Characters: " + chars : "") + (sounds ? " · Instruments: " + sounds : "");
+      if (pack.characters?.length === 1 && pack.instruments?.length === 1 &&
+          pack.characters[0].voice === pack.instruments[0].id) {
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.onclick = () => maker.edit(pack);
+        row.append(edit);
+      }
       row.append(button);
       list.append(row);
     }
@@ -31,7 +38,7 @@
       status.textContent = await action();
       Notes.refreshSprites();
       render();
-      if (editor.hidden) renderView(SongSession.text);
+      if (editor.hidden) { renderView(SongSession.text); Stage.build(parse(SongSession.text)); }
     } catch (e) { status.textContent = e.message; }
   }
   document.getElementById("modsBtn").onclick = () => {
@@ -47,7 +54,7 @@
     picker.value = "";
     if (!file) return;
     try {
-      if (file.size > 65536) throw Error("Maximum pack size is 64 KiB.");
+      if (file.size > 768 * 1024) throw Error("Maximum pack size is 768 KiB.");
       const text = await file.text();
       update(async () => "Installed " + await Characters.mods.install(text));
     } catch (e) { status.textContent = e.message; }

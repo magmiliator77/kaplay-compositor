@@ -74,6 +74,10 @@ const Synth = (() => {
       return;
     }
     for (const f of ev.freqs || []) {
+      if (preset?.wave === "sample") {
+        Sample.playNote(ctx, send, f, t, dur, pan, preset);
+        continue;
+      }
       if (preset?.wave === "bark") {
         Bark.playNote({ ctx, send, noise, dist }, f, t, pan, preset);
         continue;

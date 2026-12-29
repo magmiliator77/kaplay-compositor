@@ -143,3 +143,18 @@ body.dragging::after { content: "DROP YOUR SONG"; position: fixed; inset: 0; dis
 #maker .recipe code { overflow-wrap:anywhere; }
 #mods output { margin-top:10px; }
 @media (max-width:500px) { #maker img { width:48px; height:48px; } #maker .identity label { flex-wrap:wrap; } #maker .identity input, #maker .identity select { width:100%; } }
+
+#mods:has(#maker:not([hidden])) { width:min(600px,96vw); max-height:94vh; overflow-y:auto; }
+#maker .sampleTop, #maker .sampleOptions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0; }
+#maker #audioName { font-size:12px; overflow-wrap:anywhere; color:#bdb2df; }
+#sampleEditor { padding:10px 12px 1px; border:1px solid #554090; border-radius:8px; background:#1b1436; }
+#sampleEditor canvas { display:block; width:100%; height:78px; border-radius:4px; }
+#maker #sampleEditor > label { display:grid; grid-template-columns:52px 1fr 76px; gap:8px; font-size:12px; }
+#maker #sampleEditor span { text-align:right; color:#8fe7ce; }
+#sampleEditor input { accent-color:var(--gold); min-width:0; }
+#maker #sampleEditor input[type=checkbox] { width:auto; }
+#mods #maker [hidden] { display:none; }
+#maker .sampleOptions label { font-size:12px; }
+#maker #crop { margin-left:auto; }
+#maker #crop:disabled { opacity:.4; }
+#mods li button:first-of-type { margin-left:auto; }

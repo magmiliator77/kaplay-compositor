@@ -1,6 +1,10 @@
 [← Home](README.md) · [First song](docs/PLAY.md) · [Contributing](CONTRIBUTING.md)
 
+![Mod workshop with Hulda and Ghostiny](docs/images/mods.png)
+
 # Make a mod pack
+
+Choose a synthesizer below or [load a WAV or MP3 and edit the waveform](docs/SAMPLES.md).
 
 ## Visual builder
 
@@ -18,13 +22,12 @@
 
 The default example is [Luma](mods/luma.json). The builder uses the character ID
 for the pack and appends `-tone` for the instrument, so the ID limit here is
-26 characters. It embeds custom PNGs. The 64 KiB limit includes Base64 overhead.
+26 characters. Custom PNGs and recordings travel inside the JSON.
 
-Install stores a browser copy. Download saves a portable copy. Uninstalled edits
-are lost on reload. For a revision, use a fresh ID or remove the previous pack
-after saving the song and switching to a different one. Download the original
-before removal. The builder creates one character per pack. For larger packs,
-edit the JSON following the format below.
+**Install mod** stores a browser copy. **Download JSON** saves a portable copy.
+Open **Mods → Edit** to revise an installed character, then click **Save changes**.
+Download again to update your portable copy. The visual editor supports packs
+with one character linked to one instrument. For larger packs, edit the JSON directly.
 
 ## Included packs
 
@@ -53,7 +56,7 @@ letters, digits or hyphens. Avoid built-in IDs. Keep IDs stable across edits.
   bag, or the ID of an instrument defined in this same pack. Percussion
   rows follow the voice. Character tracks use the instrument name kaplay.
 - instruments — each object needs id and wave. Supported waveforms are
-  sine, triangle, square, sawtooth, chatter, bark and freezing. Freezing Voice combines a pitched hum with tempo-synced teeth. Its envelope follows the held note length. Chatter uses paired impacts with a fixed envelope and honors gain, pitch, note length and reverb. All synth presets are pitched.
+  sine, triangle, square, sawtooth, chatter, bark, freezing and sample. Freezing Voice combines a pitched hum with tempo-synced teeth. Its envelope follows the held note length. Chatter uses paired impacts with a fixed envelope and honors gain, pitch, note length and reverb. All synth presets are pitched.
 
 | Optional parameter | Unit | Range | Default |
 | --- | --- | --- | --- |
@@ -70,7 +73,20 @@ the sprite string in the JSON file.
 node -e "console.log('data:image/png;base64,'+require('node:fs').readFileSync('sprite.png').toString('base64'))"
 ```
 
-The importer accepts up to 64 KiB per JSON file, 16 entries per pack,
-16 packs and 200,000 serialized characters total. It does not evaluate
-scripts, fetch remote sprites or load audio samples. New synthesis algorithms
-still require source changes.
+### Sample instruments
+
+Use the [sample editor](docs/SAMPLES.md) to generate the audio fields for `wave: "sample"`.
+
+| Required field | Stored value |
+| --- | --- |
+| `pcm` | Base64 signed 16-bit little-endian mono PCM at 22,050 Hz, without a WAV header. Up to 220,500 frames. |
+| `start`, `end` | Integer frame offsets. Start is inclusive and end is exclusive. Keep at least 221 frames. |
+| `tune` | Integer from −24 to 24 in semitones. |
+| `reverse`, `loop` | Booleans for reversing the selection and repeating it while held. |
+
+### Storage limits
+
+Allow 64 KiB per JSON file or 768 KiB with samples, including Base64 overhead.
+Each pack can contain up to 16 entries across both arrays. The browser collection
+is limited to 16 packs and 4,000,000 serialized characters. Browser quotas may be lower.
+Packs contain data only. Remote sprites, remote audio and executable scripts are unsupported.

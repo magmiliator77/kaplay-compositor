@@ -1,5 +1,7 @@
 [← Home](../README.md) · [Mods](../MODS.md) · [Architecture](../ARCHITECTURE.md)
 
+![First song with Mark and Bag](images/guide.png)
+
 # Your first loop
 
 Open the [bundled example](../songs/example.kaplay) with **Open**, or use the song already loaded on a fresh start. Click **Run** once to enable audio. Keep your speakers at a comfortable level.
@@ -41,7 +43,7 @@ Use `#` for sharps and lowercase `b` for flats. On drum tracks, `K`, `S` and `H`
 
 ## 4. Save and share
 
-Click **Save** to download the current text. Use **Open** to restore a file up to 2 MB. If you have a modded track, share its pack separately. Browser storage can be cleared or isolated between the development server and an offline file.
+Click **Save** to download the current text. Use **Open** to restore a file up to 2 MB. [Record your own instrument](SAMPLES.md) to give a character a new voice. If you have a modded track, share its pack separately. Browser storage can be cleared or isolated between the development server and an offline file.
 
 | Key | Action |
 | --- | --- |

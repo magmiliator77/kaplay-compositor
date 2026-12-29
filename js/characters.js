@@ -34,7 +34,7 @@ const Characters = (() => {
   function canHold(t) {
     const id = ownSound(t) ? voice(t) : t.inst;
     const mod = mods.sound(id);
-    if (mod) return mod.wave !== "bark";
+    if (mod) return mod.wave === "sample" ? mod.loop : mod.wave !== "bark";
     return ownSound(t) ? KSound.INFO[id][1] : id !== "drums";
   }
   const percRows = t => ownSound(t) ? entries[t.char].rows ?? null : t.inst === "drums" ? drums : null;

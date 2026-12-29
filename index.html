@@ -141,12 +141,27 @@ track mark lead
     <small>Lowercase letters, digits and hyphens. Start with a letter.</small>
     <div class="voice">
       <label>Sound<select id="modWave">
-        <option value="triangle">Triangle</option><option value="sine">Sine</option>
+        <option value="sample">My audio</option><option value="triangle" selected>Triangle</option><option value="sine">Sine</option>
         <option value="square">Square</option><option value="sawtooth">Sawtooth</option>
         <option value="bark">Bark</option><option value="freezing">Freezing Voice</option>
         <option value="chatter">Teeth chatter</option>
       </select></label>
       <button id="listenMod">▶ Listen</button>
+      <button id="stopMod" aria-label="Stop preview">■ Stop</button>
+    </div>
+    <input id="audioFile" type="file" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden>
+    <div class="sampleTop"><button id="loadAudio">+ Load WAV / MP3</button><span id="audioName">Up to 10 seconds</span></div>
+    <div id="sampleEditor" hidden>
+      <canvas id="waveform" width="900" height="140" aria-label="Waveform with the selected audio highlighted"></canvas>
+      <label>Start <input id="trimStart" type="range" min="0"><span></span></label>
+      <label>End <input id="trimEnd" type="range" min="221"><span></span></label>
+      <label>Pitch <input id="tune" type="range" min="-24" max="24"><span></span></label>
+      <div class="sampleOptions">
+        <label><input id="reverse" type="checkbox">Reverse</label>
+        <label><input id="loop" type="checkbox">Loop on hold</label>
+        <button id="crop">Keep selection</button>
+      </div>
+      <small id="clipNotice"></small>
     </div>
     <div id="sliders"></div>
     <div class="recipe"><code id="modCode"></code><span id="modSize"></span></div>
@@ -196,6 +211,7 @@ track mark lead
   ]
 }
 </script>
+<script src="js/sample.js"></script>
 <script src="js/mods.js"></script>
 <script src="js/characters.js"></script>
 <script src="js/parser.js"></script>
@@ -215,6 +231,7 @@ track mark lead
 <script src="js/composer.js"></script>
 <script src="js/song-files.js"></script>
 <script src="js/startup.js"></script>
+<script src="js/sample-editor.js"></script>
 <script src="js/mod-maker.js"></script>
 <script src="js/mod-panel.js"></script>
 </body>

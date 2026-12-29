@@ -19,7 +19,7 @@ const Notes = (() => {
   function refreshSprites() {
     for (const id of Object.keys(spriteImg)) if (!Object.hasOwn(SPRITES, id)) delete spriteImg[id];
     for (const id of Characters.ids) {
-      if (spriteImg[id]) continue;
+      if (spriteImg[id]?.getAttribute("src") === SPRITES[id].src) continue;
       const im = new Image();
       im.onload = () => { if (!composerEl.hidden) drawRoll(); };
       im.src = SPRITES[id].src;
