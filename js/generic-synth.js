@@ -145,5 +145,22 @@ const Synth = (() => {
     play(null, { freqs: [frequency] }, ctx.currentTime + .02 + offset,
       duration, 0, stepSeconds, { reverb: 0, ...preset });
   }
-  return Object.freeze({ resume, hush: hushAll, play, preview, get now() { return ctx?.currentTime ?? 0; } });
+  // Tap the current bus without routing a second copy to the speakers.
+  function meter() {
+    const bus = master;
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    bus.connect(analyser);
+    const data = new Float32Array(analyser.fftSize);
+    return {
+      read() {
+        analyser.getFloatTimeDomainData(data);
+        let energy = 0;
+        for (const x of data) energy += x * x;
+        return Math.sqrt(energy / data.length);
+      },
+      disconnect() { bus.disconnect(analyser); }
+    };
+  }
+  return Object.freeze({ resume, hush: hushAll, play, preview, meter, get now() { return ctx?.currentTime ?? 0; } });
 })();

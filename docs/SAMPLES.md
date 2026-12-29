@@ -10,10 +10,10 @@ A pencil tap makes a good first instrument. Record a single tap with a little si
 
 ## From tap to track
 
-1. In **Code**, open **Mods → Create mod**. Type `frostbite` and choose Bean or your own PNG.
+1. In **Code** or **Notes**, open **Mods → Create mod**. Type `frostbite` and choose Bean or your own PNG.
 2. Click **Load WAV / MP3** and select your recording. The sound switches to **My audio**.
 3. Move **Start** just before the first tall bar. Move **End** to where the tap dies away. Yellow lines mark the section you will hear.
-4. Leave **Loop on hold** off for a single tap. Set **Attack** to 0.001 s to keep the first click sharp. Press **Listen** after each change. **Stop** ends the preview.
+4. Leave **Loop on hold** off for a single tap. Set **Attack** to 0.001 s to keep the first click sharp. Press **Listen** after each change. The character moves with the sound. **Stop** ends the preview and resets the sprite.
 5. Click **Install mod**. Close Mods, open **Notes**, select Frostbite and place a C4. Try a C5 next to it. The second tap plays twice as fast at the default pitch.
 
 ## Try a different voice

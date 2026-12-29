@@ -14,6 +14,8 @@ const Notes = (() => {
   const ROW_H = 28, LABEL_W = 46;
   let comp = null, cellW = 20;
   const player = createNotesPlayer(() => comp, drawRoll);
+  const chips = document.getElementById("chips");
+  const arriving = new Set();
   // sprite images for drawing notes on the grid
   const spriteImg = {};
   function refreshSprites() {
@@ -25,6 +27,29 @@ const Notes = (() => {
       im.src = SPRITES[id].src;
       spriteImg[id] = im;
     }
+  }
+
+  function withCurrentCast(grid) {
+    return normalizeComp({ ...grid, curChar: grid.tracks[grid.cur]?.char });
+  }
+  function modsChanged(added) {
+    refreshSprites();
+    for (const id of arriving) if (!SPRITES[id]) arriving.delete(id);
+    for (const id of added) arriving.add(id);
+    if (composerEl.hidden) return;
+    comp = withCurrentCast(comp);
+    gridHistory.remap(comp, withCurrentCast);
+    saveComp();
+    renderChips();
+    layoutRoll();
+  }
+  function revealMods() {
+    if (composerEl.hidden || !arriving.size) return;
+    // Wait until the dialog is out of the way, even for installs from Code.
+    const added = [...chips.children].filter(chip => arriving.has(chip.dataset.char));
+    added.at(-1)?.scrollIntoView({ block:"nearest", inline:"nearest" });
+    for (const chip of added) chip.classList.add("arriving");
+    arriving.clear();
   }
 
   let originalGrid = null;
@@ -80,6 +105,8 @@ const Notes = (() => {
     bars.value = String(nBars);
     composerEl.hidden = false;
     renderChips();
+    chips.children[comp.cur].scrollIntoView({ block:"nearest", inline:"nearest" });
+    revealMods();
     layoutRoll();
     // start scrolled to the middle of the keyboard
     const wrap = document.getElementById("rollWrap");
@@ -98,13 +125,13 @@ const Notes = (() => {
   }
 
   function renderChips() {
-    const chips = document.getElementById("chips");
-    chips.innerHTML = "";
+    const fragment = document.createDocumentFragment();
     comp.tracks.forEach((tr, i) => {
       const c = document.createElement("span");
+      c.dataset.char = tr.char;
       c.className = "chip" + (i === comp.cur ? " sel" : "");
       c.title = `${tr.char}: ${soundName(tr)}` + (canHold(tr) ? " (can be held)" : " (fixed length)");
-      c.innerHTML = `<img src="${SPRITES[tr.char].src}"><span class="nm">${tr.char}</span><span class="in" style="color:${trackColor(i)}">${soundName(tr)}${canHold(tr) ? " &#8594;" : ""}</span>` +
+      c.innerHTML = `<img src="${SPRITES[tr.char].src}"><span class="nm">${tr.char}</span><span class="in" style="color:${trackColor(i)}"><span>${soundName(tr)}</span>${canHold(tr) ? " &#8594;" : ""}</span>` +
         (tr.notes.length ? `<span class="cnt">${tr.notes.length}</span>` : "");
       c.onclick = () => {
         Synth.resume();
@@ -112,8 +139,9 @@ const Notes = (() => {
         // a little taste of how it sounds
         player.preview(tr, isPerc(tr) ? { d: percRows(tr)[percRows(tr).length - 1], len: 1 } : { m: ["bean", "dino", "gigagantrum"].includes(tr.char) ? 45 : 64, len: 4 }, Synth.now + 0.01);
       };
-      chips.append(c);
+      fragment.append(c);
     });
+    chips.replaceChildren(fragment);
   }
   function layoutRoll() {
     const tr = curTrack();
@@ -264,7 +292,7 @@ const Notes = (() => {
   window.addEventListener("resize", () => { if (!composerEl.hidden) layoutRoll(); });
 
   window.addEventListener("keydown", (e) => {
-    if (composerEl.hidden) return;
+    if (composerEl.hidden || document.getElementById("mods").open) return;
     e.stopImmediatePropagation();
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.target.matches("input, textarea, select")) {
       const key = e.key.toLowerCase();
@@ -280,7 +308,12 @@ const Notes = (() => {
   }, true);
 
   return Object.freeze({
-    open: openComposer, refreshSprites, toCode: compToCode,
+    open: openComposer, refreshSprites, modsChanged, revealMods, toCode: compToCode,
+    pause() { if (player.playing) player.toggle(); else Synth.hush(); },
+    get bpm() { return comp.bpm; },
+    usedTracks() {
+      return comp.tracks.filter(t => t.notes.length).map(t => "track " + t.char + " " + t.inst).join("\n");
+    },
     get visible() { return !composerEl.hidden; },
     get playing() { return player.playing; },
     get position() { return player.position; },

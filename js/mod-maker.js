@@ -1,5 +1,5 @@
 // The builder only produces ordinary v1 packs. No access to song mutations.
-function setupModMaker(panel, update) {
+function setupModMaker(panel, update, preview) {
   const find = id => panel.querySelector("#" + id);
   const maker = find("maker"), browser = find("packBrowser");
   const status = panel.querySelector("output");
@@ -43,7 +43,11 @@ function setupModMaker(panel, update) {
       row.hidden = fixed && (key === "attack" || key === "release");
       display.textContent = Number(slider.value).toFixed(3);
     }
-    avatar.src = custom ?? SPRITES[sprite.value].src;
+    const src = custom ?? SPRITES[sprite.value].src;
+    if (avatar.getAttribute("src") !== src) {
+      preview.stop();
+      avatar.src = src;
+    }
     const pack = draft();
     find("modCode").textContent = "track " + id.value + " kaplay";
     find("modSize").textContent = (JSON.stringify(pack, null, 2).length / 1024).toFixed(1) + " / " + Characters.mods.limit(pack) + " KiB";
@@ -101,15 +105,8 @@ function setupModMaker(panel, update) {
     refresh();
     if (error) status.textContent = error;
   };
-  find("stopMod").onclick = () => Synth.hush();
-  find("listenMod").onclick = () => {
-    Synth.resume();
-    Synth.hush();
-    const sound = preset();
-    const seconds = sound.wave === "sample" && sound.loop
-      ? Math.min(12, Math.max(2, (sound.end - sound.start) / Sample.rate * 2 ** (-sound.tune/12))) : 1;
-    Synth.preview(sound, sound.wave === "bark" ? 196 : 261.625565, seconds, 15 / parse(SongSession.text).bpm);
-  };
+  find("stopMod").onclick = preview.stop;
+  find("listenMod").onclick = () => preview.play(avatar, preset());
   find("saveMod").onclick = () => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(draft(), null, 2)], { type: "application/json" }));
@@ -121,17 +118,19 @@ function setupModMaker(panel, update) {
     const pack = draft(), message = original ? "Updated " : "Installed ";
     const name = await Characters.mods.install(JSON.stringify(pack), original);
     if (!maker.hidden) open(pack);
-    return message + name + ". Close Mods and open Notes to play.";
+    return message + name + (Notes.visible ? ". Close Mods to play." : ". Open Notes to play.");
   });
   function close() {
+    preview.stop();
     audio.reset(null);
     maker.hidden = true;
     browser.hidden = false;
     status.textContent = "";
     panel.scrollTop = 0;
   }
-  find("backPacks").onclick = () => { Synth.hush(); close(); };
+  find("backPacks").onclick = close;
   function open(pack = null) {
+    preview.stop();
     original = pack;
     const character = pack?.characters[0], sound = pack?.instruments[0];
     id.value = character?.id ?? "luma";

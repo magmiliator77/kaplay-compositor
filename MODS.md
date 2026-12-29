@@ -10,10 +10,10 @@ Choose a synthesizer below or [load a WAV or MP3 and edit the waveform](docs/SAM
 
 <img align="right" width="315" src="docs/images/builder.png" alt="Luma in the visual pack builder">
 
-1. In Code, open **Mods → Create mod**.
+1. In Code or Notes, open **Mods → Create mod**.
 2. Enter a lowercase ID such as `luma`. Use letters, digits and hyphens, beginning with a letter.
 3. Choose an existing sprite or click **Use my PNG** for your own artwork.
-4. Pick **Triangle** and click **Listen**. Raise **Attack** for a softer onset and **Release** for a longer tail. Try **Reverb** to add space.
+4. Pick **Triangle** and click **Listen**. The sprite bounces with the sound. **Stop** ends the preview. Raise **Attack** for a softer onset and **Release** for a longer tail. Try **Reverb** to add space.
 5. Click **Download JSON** to share the file and **Install mod** to play it locally. Return to Notes and select Luma.
 
 <br clear="right">
@@ -24,7 +24,17 @@ The default example is [Luma](mods/luma.json). The builder uses the character ID
 for the pack and appends `-tone` for the instrument, so the ID limit here is
 26 characters. Custom PNGs and recordings travel inside the JSON.
 
-**Install mod** stores a browser copy. **Download JSON** saves a portable copy.
+| Button | What it does |
+| --- | --- |
+| **Install mod** | Adds the character to this browser. You can play it straight away. |
+| **Save changes** | Updates an installed mod while keeping its track IDs. |
+| **Download JSON** | Saves a file such as `luma.json` with the sprite reference or custom PNG, sound settings and any recorded audio. The builder exports your current draft. The gallery exports the original bundled pack. |
+| **Import JSON** | Installs a downloaded pack in this browser. |
+
+If you send a song to a friend, send both the `.kaplay` song and its `.json` mod. Ask them to import the mod first. For a recording, **Keep selection** removes audio outside the markers before you export it.
+
+![Installed packs showing their pictures, instruments and separate Edit and Remove controls](docs/images/installed.png)
+
 Open **Mods → Edit** to revise an installed character, then click **Save changes**.
 Download again to update your portable copy. The visual editor supports packs
 with one character linked to one instrument. For larger packs, edit the JSON directly.
@@ -33,7 +43,7 @@ with one character linked to one instrument. For larger packs, edit the JSON dir
 
 <img width="400" src="docs/images/packs.png" alt="Listen to and install the two bundled packs">
 
-In Code, open **Mods** and click **Install Hulda** for a short pitched dog bark. Select Hulda in Notes or use `track hulda kaplay`. Each note triggers one bark. Use separate notes for multiple barks. The `bark` waveform has a fixed envelope and accepts gain and reverb.
+In either view, open **Mods** and click **Install Hulda** for a short pitched dog bark. Select Hulda in Notes or use `track hulda kaplay`. Each note triggers one bark. Use separate notes for multiple barks. The `bark` waveform has a fixed envelope and accepts gain and reverb.
 
 For Brean, open **Mods** and click **Install Brean**. Close the panel, open
 Notes, select Brean and place a note. Alternatively use the track header

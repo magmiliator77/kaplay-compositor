@@ -41,7 +41,7 @@ Open [localhost:8000](http://localhost:8000) on a desktop browser. Click **Run**
 
 <img align="right" width="280" src="docs/images/sampler.png" alt="A loaded clip with trim, pitch, loop and envelope controls">
 
-Give Bean a pencil tap or record a voice for your own sprite. Start in **Code → Mods → Create mod → Load WAV / MP3**.
+Give Bean a pencil tap or record a voice for your own sprite. From Code or Notes, choose **Mods → Create mod → Load WAV / MP3**.
 
 1. Choose a clip up to ten seconds long.
 2. Move the yellow markers with **Start** and **End**. Press **Listen**.
@@ -81,7 +81,7 @@ The first line under the track puts a kick on steps 0, 4, 8 and 12. Change the f
 
 ## <img src="assets/sprites/ghostiny.png" width="25" alt=""> Add a character
 
-Open **Mods** in Code. Listen to **Hulda** for a short bark or **Brean** for a sustained shiver. Install either pack, close the panel and select the new character in Notes.
+Open **Mods** from Code or Notes. Click **Listen** to watch Hulda bark or Brean shiver. Install a pack and close the panel. In Notes, the new character pops into view with a gold highlight. You can scroll through the cast without moving the piano roll.
 
 <table>
 <tr>

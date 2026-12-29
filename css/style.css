@@ -81,14 +81,28 @@ button.play:hover { background: #3c9a4f; }
 .cbar label { font-size: 13px; color: var(--dim); display: flex; align-items: center; gap: 6px; }
 .cbar input, .cbar select { font: inherit; font-size: 13px; background: var(--panel); color: var(--text); border: 2px solid var(--border); border-radius: 5px; padding: 3px 6px; }
 .cbar input[type=number] { width: 64px; }
-#tracksBar { display: flex; gap: 8px; padding: 10px 14px; background: var(--panel); border-bottom: 2px solid var(--border); overflow-x: auto; align-items: center; }
-#tracksBar { flex-wrap: wrap; gap: 6px; }
-.chip { position: relative; display: flex; flex-direction: column; align-items: center; width: 74px; padding: 5px 2px 4px;
-  border: 2px solid var(--border); border-radius: 8px; cursor: pointer; background: #1a1438; font-size: 11px; text-align: center; }
-.chip img { width: 34px; height: 34px; object-fit: contain; image-rendering: pixelated; }
-.chip .nm { margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70px; }
-.chip .in { font-size: 10px; }
-.chip .cnt { position: absolute; top: 2px; right: 4px; font-size: 10px; color: var(--gold); }
+@media (max-width:1390px) {
+  .cbar { gap:6px; padding:8px 10px; }
+  .cbar h3 { font-size:16px; letter-spacing:2px; margin-right:4px; }
+  .cbar button { padding:5px 9px; }
+}
+#tracksBar {
+  display:flex; flex:0 0 auto; align-items:center; align-content:start; flex-wrap:wrap;
+  gap:6px; padding:10px 14px; max-height:min(178px,34vh); overflow-y:auto; overflow-x:hidden;
+  background:var(--panel); border-bottom:2px solid var(--border); scroll-padding-block:10px;
+}
+#tracksBar, #mods, #mods ul { scrollbar-color:#8872dc #120e2b; }
+#tracksBar, #mods { overscroll-behavior:contain; }
+.chip {
+  position:relative; display:flex; flex:0 0 74px; flex-direction:column; align-items:center;
+  width:74px; height:75px; padding:5px 2px 4px; border:2px solid var(--border); border-radius:8px;
+  cursor:pointer; background:#1a1438; font-size:11px; text-align:center;
+}
+.chip img { width:34px; height:34px; object-fit:contain; image-rendering:pixelated; }
+.chip .nm, .chip .in span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.chip .nm { margin-top:3px; }
+.chip .in { display:flex; align-items:center; max-width:100%; font-size:10px; white-space:pre; }
+.chip .cnt { position:absolute; top:2px; right:4px; font-size:10px; color:var(--gold); }
 .chip.sel { border-color: var(--gold); background: #2c2360; box-shadow: 0 0 12px #ffd84d55; }
 .chip:hover { border-color: #8f7ae8; }
 #rollWrap { flex: 1; overflow: auto; position: relative; }
@@ -101,37 +115,89 @@ body.dragging::after { content: "DROP YOUR SONG"; position: fixed; inset: 0; dis
   background: #0d0a1fdd; color: var(--gold); font-size: 34px; letter-spacing: 4px; border: 4px dashed var(--gold); z-index: 20; }
 .hideUI .tabbar button, .hideUI #status { visibility: hidden; }
 .tabbar { flex-wrap: wrap; }
-#tracksBar { max-height: 34vh; overflow-y: auto; }
+
 #roll:focus { outline: none; }
 
-#mods { background:var(--panel); color:var(--text); border:2px solid #6b4fd8; border-radius:12px; width:min(520px,94vw); padding:22px; font-size:14px; line-height:1.55; }
+/* ---------- mod packs ---------- */
+#mods {
+  width:min(600px,96vw); max-height:94vh; overflow:auto; padding:0 20px 14px;
+  background:var(--panel); color:var(--text); border:2px solid #6b4fd8; border-radius:12px;
+  font-size:14px; line-height:1.55;
+}
 #mods::backdrop { background:#08051dc9; }
-#mods form { float:right; }
+#mods form {
+  position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; padding:14px 0 10px; background:var(--panel); border-bottom:1px solid var(--border);
+}
 #mods h2, #mods h3, #mods output, #mods code { color:var(--gold); }
 #mods h2 { margin:0; }
-#mods ul { padding:0; }
-#mods li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px; background:var(--panel2); margin:4px 0; overflow-wrap:anywhere; }
-#mods output { display:block; min-height:1.6em; overflow-wrap:anywhere; }
-#mods .pack { display:flex; align-items:center; gap:14px; padding:14px; margin-top:18px; border:1px solid #5364ac; border-radius:8px; background:linear-gradient(115deg,#27396b,#201943); }
-#mods .pack img { image-rendering:pixelated; }
-#mods .pack h3 { margin:0; color:#b9eaff; }
-#mods .pack span { font-size:12px; }
-#mods .pack button { margin-left:auto; }
+#mods h3 { margin:16px 0 8px; }
+#mods p { font-size:13px; margin:12px 0; color:#cbc3ef; }
+#mods p strong { color:var(--text); }
+#mods button { white-space:nowrap; flex-shrink:0; }
 #mods button:disabled { opacity:.65; cursor:default; }
-
-#mods .pack { flex-wrap:wrap; gap:10px; }
-#mods .pack img { width:60px; height:56px; object-fit:contain; }
-#mods .pack .actions { width:100%; display:flex; flex-wrap:wrap; gap:6px; }
-#mods .pack .actions button { margin:0; }
+#mods .actions { display:flex; flex-wrap:wrap; gap:7px; }
+#mods img { image-rendering:pixelated; object-fit:contain; transform-origin:50% 100%; }
+#mods .sounding { filter:drop-shadow(0 3px 4px #9683ff88); }
+#mods output:not(:empty) {
+  display:block; position:sticky; bottom:0; padding:8px 10px; margin-top:10px; background:#130f2e;
+  border-radius:5px; font-size:13px; overflow-wrap:anywhere;
+}
+#featuredPacks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+#mods .pack {
+  display:grid; grid-template-columns:52px 1fr; align-items:center; gap:8px 12px; padding:12px;
+  border:1px solid #5364ac; border-radius:8px; background:linear-gradient(115deg,#27396b,#201943);
+}
+#mods .pack img { width:52px; height:50px; }
+#mods .pack h3 { margin:0; color:#b9eaff; }
+#mods .pack span { font-size:12px; display:block; }
+#mods .pack button { padding:4px 8px; font-size:12px; }
+#mods .pack > button, #mods .pack .actions { grid-column:1/-1; }
+#mods .pack .actions button { flex-grow:1; }
 #mods .pack[data-pack="hulda"] { background:linear-gradient(115deg,#512853,#241737); border-color:#975b95; }
 #mods .pack[data-pack="hulda"] h3 { color:#ffc0da; }
-
-#maker { clear:both; padding-top:10px; }
+#packCount { color:#beb4e9; font-size:12px; font-weight:normal; }
+#mods ul { padding:0; margin:0; max-height:min(235px,34vh); overflow-y:auto; overflow-x:hidden; }
+#mods li {
+  display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center; gap:10px;
+  padding:10px; background:var(--panel2); border:1px solid #423577; border-radius:7px;
+}
+#mods li + li { margin-top:6px; }
+#mods li img { width:38px; height:38px; }
+#mods .packInfo { min-width:0; overflow-wrap:anywhere; }
+#mods .packInfo small { display:block; color:#c6bce8; font-size:12px; }
+#mods li .remove { background:#342043; border-color:#804776; color:#ffc4dc; }
+#mods li .remove:hover { background:#632e50; border-color:#e487b1; }
+#mods li.arriving, .chip.arriving { animation:modIn .5s ease-out, modGlow 1.4s ease-out; }
+@keyframes modIn {
+  0% { opacity:0; transform:translateY(6px) scale(.8); }
+  60% { opacity:1; transform:translateY(-2px) scale(1); }
+  100% { transform:none; }
+}
+@keyframes modGlow {
+  0%, 45% { border-color:var(--gold); box-shadow:inset 0 0 14px #ffd84d66; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #mods li.arriving, .chip.arriving { animation:modGlow 1s ease-out; }
+}
+@media (max-width:580px) {
+  #featuredPacks { grid-template-columns:1fr; }
+  #mods { padding:0 12px 12px; }
+  #mods li { grid-template-columns:38px minmax(0,1fr); gap:8px; }
+  #mods li .actions { grid-column:1/-1; justify-content:flex-end; }
+  #mods .pack > button { grid-column:auto; }
+  #mods .pack { grid-template-columns:46px minmax(0,1fr) auto; }
+}
+@media (max-width:390px) {
+  #mods .pack { grid-template-columns:42px minmax(0,1fr); }
+  #mods .pack > button { grid-column:1/-1; }
+}
+#maker { padding-top:10px; }
 #maker h3 { font-size:19px; margin:14px 0 8px; }
 #maker .identity, #maker .voice, #maker .recipe { display:flex; gap:14px; align-items:center; }
 #maker .identity { background:#271d50; border:1px solid #534288; padding:12px; border-radius:8px; }
 #maker .identity div, #maker .voice label { flex:1; min-width:0; }
-#maker img { width:82px; height:82px; image-rendering:pixelated; object-fit:contain; }
+#maker img { width:82px; height:82px; }
 #maker label:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0; }
 #maker select, #maker input:not([type=range]) { background:#171231; border:1px solid #7560ac; color:#fff; font:inherit; border-radius:5px; padding:5px; width:55%; }
 #maker small { display:block; margin:6px 0 14px; color:#bdb2df; }
@@ -141,20 +207,27 @@ body.dragging::after { content: "DROP YOUR SONG"; position: fixed; inset: 0; dis
 #sliders span { text-align:right; }
 #maker .recipe { background:#110e25; padding:10px; justify-content:space-between; font-size:12px; flex-wrap:wrap; margin:14px 0; }
 #maker .recipe code { overflow-wrap:anywhere; }
-#mods output { margin-top:10px; }
-@media (max-width:500px) { #maker img { width:48px; height:48px; } #maker .identity label { flex-wrap:wrap; } #maker .identity input, #maker .identity select { width:100%; } }
 
-#mods:has(#maker:not([hidden])) { width:min(600px,96vw); max-height:94vh; overflow-y:auto; }
+@media (max-width:500px) {
+  #maker img { width:48px; height:48px; }
+  #maker .identity label, #maker .voice { flex-wrap:wrap; }
+  #maker .identity input:not([type=range]), #maker .identity select { width:100%; }
+  #maker .voice label { flex-basis:100%; }
+  #sliders label:not([hidden]) { grid-template-columns:86px minmax(0,1fr) 44px; font-size:12px; }
+  #sliders input { min-width:0; }
+}
+
+
 #maker .sampleTop, #maker .sampleOptions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0; }
 #maker #audioName { font-size:12px; overflow-wrap:anywhere; color:#bdb2df; }
 #sampleEditor { padding:10px 12px 1px; border:1px solid #554090; border-radius:8px; background:#1b1436; }
 #sampleEditor canvas { display:block; width:100%; height:78px; border-radius:4px; }
-#maker #sampleEditor > label { display:grid; grid-template-columns:52px 1fr 76px; gap:8px; font-size:12px; }
+#maker #sampleEditor > label { display:grid; grid-template-columns:44px minmax(0,1fr) 60px; gap:8px; font-size:12px; }
 #maker #sampleEditor span { text-align:right; color:#8fe7ce; }
 #sampleEditor input { accent-color:var(--gold); min-width:0; }
+#sampleEditor input[type=range] { width:100%; }
 #maker #sampleEditor input[type=checkbox] { width:auto; }
 #mods #maker [hidden] { display:none; }
 #maker .sampleOptions label { font-size:12px; }
 #maker #crop { margin-left:auto; }
 #maker #crop:disabled { opacity:.4; }
-#mods li button:first-of-type { margin-left:auto; }

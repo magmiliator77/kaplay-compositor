@@ -16,14 +16,17 @@ const SongGrid = (() => {
     full.bpm = c.bpm || 140;
     full.steps = c.steps || 64;
     const seen = new Set();
+    let selected = -1;
     for (const t of c.tracks || []) {
       let ft = full.tracks.find((x) => x.char === t.char);
-      if (!ft) continue;
+      if (!ft || (t.inst && !Characters.instruments.includes(t.inst))) continue;
       if (seen.has(t.char)) {
         ft = { char: t.char, inst: "kaplay", notes: [] };
         full.tracks.push(ft);
       }
       seen.add(t.char);
+      // New characters shift extra tracks, including another track for the same character.
+      if (c.tracks[c.cur] === t && c.curChar === t.char) selected = full.tracks.indexOf(ft);
       if (t.inst) ft.inst = t.inst;
       ft.notes.push(...(t.notes || []));
     }
@@ -31,7 +34,7 @@ const SongGrid = (() => {
     let firstUsed = full.tracks.findIndex((t) => t.notes.length && !isPerc(t));
     if (firstUsed < 0) firstUsed = full.tracks.findIndex((t) => t.notes.length);
     full.cur = typeof c.curChar === "string" ? Math.max(0, full.tracks.findIndex((t) => t.char === c.curChar)) : firstUsed >= 0 ? firstUsed : full.cur;
-    if (c.curChar && full.tracks[c.cur]?.char === c.curChar) full.cur = c.cur;
+    if (selected !== -1) full.cur = selected;
     return full;
   }
 

@@ -28,5 +28,15 @@ function createGridHistory(limit = 80) {
     return grid;
   }
 
-  return { reset, record, undo: cur => move(past, future, cur), redo: cur => move(future, past, cur) };
+  // A change to the installed cast is not an edit to the song. Update both
+  // stacks so Undo never brings a removed sprite back or drops a new one.
+  function remap(grid, transform) {
+    for (const entry of [...past, ...future]) {
+      const next = transform({ ...JSON.parse(entry.data), cur: entry.cur });
+      entry.data = snapshot(next);
+      entry.cur = next.cur;
+    }
+    current = snapshot(grid);
+  }
+  return { reset, record, remap, undo: cur => move(past, future, cur), redo: cur => move(future, past, cur) };
 }

@@ -16,6 +16,7 @@
     <label>Bars <select id="cBars"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
     <button class="openSong">Open</button>
     <button class="saveSong">Save</button>
+    <button id="cMods" aria-haspopup="dialog" aria-controls="mods">Mods</button>
     <button id="cPlay" class="play">&#9654; Play</button>
     <button id="cStop">&#9632; Stop</button>
     <button id="cClear">Clear character</button>
@@ -24,7 +25,7 @@
     <button id="cToCode" class="play" title="Switch to the code">&lt;/&gt; Code</button>
     <button id="cClose">Close</button>
   </div>
-  <div id="tracksBar">
+  <div id="tracksBar" tabindex="0" role="region" aria-label="Character tracks">
     <span id="chips" style="display:contents"></span>
   </div>
   <div id="rollWrap"><canvas tabindex="-1" id="roll"></canvas></div>
@@ -39,7 +40,7 @@
       <span class="spacer"></span>
       <button class="openSong">Open</button>
     <button class="saveSong">Save</button>
-    <button id="modsBtn">Mods</button>
+    <button id="modsBtn" aria-haspopup="dialog" aria-controls="mods">Mods</button>
     <button id="composeBtn" title="Switch to the note grid">&#127929; Notes</button>
       <button id="editBtn">Edit</button>
       <button id="pauseBtn">&#10074;&#10074; Pause</button>
@@ -107,13 +108,14 @@ track mark lead
 
 <script src="js/sound-engine.js"></script>
 <dialog id="mods" aria-labelledby="modsTitle">
-  <form method="dialog"><button>Close</button></form>
-  <h2 id="modsTitle">Mod packs</h2>
+  <form method="dialog"><h2 id="modsTitle">Mod packs</h2><button>Close</button></form>
   <div id="packBrowser">
-  <p>Install JSON packs in this browser. Share packs alongside your songs.</p>
+  <p>Install mods in this browser. Use <strong>Download JSON</strong> to keep a copy or share a mod with a friend.</p>
   <input type="file" accept=".json,application/json" hidden>
-  <button class="play" id="createMod">+ Create mod</button>
-  <button id="importPack">Import JSON</button>
+  <div class="actions">
+    <button class="play" id="createMod">+ Create mod</button>
+    <button id="importPack">Import JSON</button>
+  </div>
   <div id="featuredPacks"></div>
   <template id="packCard">
     <section class="pack">
@@ -123,8 +125,8 @@ track mark lead
       <div class="actions"><button class="play install"></button> <button class="download">Download JSON</button></div>
     </section>
   </template>
-  <h3>Installed</h3>
-  <ul></ul>
+  <h3 id="installedTitle">Installed <span id="packCount"></span></h3>
+  <ul aria-labelledby="installedTitle"></ul>
   </div>
   <section id="maker" hidden>
     <button id="backPacks">← Mod packs</button>
@@ -165,8 +167,11 @@ track mark lead
     </div>
     <div id="sliders"></div>
     <div class="recipe"><code id="modCode"></code><span id="modSize"></span></div>
-    <button id="installMod" class="play">Install mod</button>
-    <button id="saveMod">Download JSON</button>
+    <div class="actions">
+      <button id="installMod" class="play">Install mod</button>
+      <button id="saveMod" aria-describedby="jsonHint">Download JSON</button>
+    </div>
+    <small id="jsonHint">The JSON file saves this mod, including custom artwork and audio. Share it separately from your song.</small>
   </section>
   <output aria-live="polite"></output>
 </dialog>
@@ -232,6 +237,7 @@ track mark lead
 <script src="js/song-files.js"></script>
 <script src="js/startup.js"></script>
 <script src="js/sample-editor.js"></script>
+<script src="js/mod-preview.js"></script>
 <script src="js/mod-maker.js"></script>
 <script src="js/mod-panel.js"></script>
 </body>

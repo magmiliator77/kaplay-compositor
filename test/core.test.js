@@ -267,3 +267,52 @@ test("sample edits keep track IDs, restore local data and reject stale edits", a
   assert.equal(second.Characters.mods.sound(voice.id).tune,-5);
   assert.equal(second.Characters.mods.sound(voice.id).pcm,voice.pcm);
 });
+
+test("installing a pack preserves duplicate track selection, undo and redo", async () => {
+  const { Characters, SongGrid, parse, createGridHistory } = withStorage();
+  const remap = g => SongGrid.normalizeComp({ ...g, curChar: g.tracks[g.cur]?.char });
+  let grid = SongGrid.normalizeComp(SongGrid.fromSong(parse(
+    "steps 320\ntrack mark bass\n0 C3 3\ntrack mark lead\n310 C5 4"
+  )));
+  grid.cur = grid.tracks.length - 1;
+  const h = createGridHistory();
+  h.reset(grid);
+  const original = SongGrid.toCode(grid);
+  grid.tracks[grid.cur].notes[0].len = 6;
+  h.record(grid);
+  grid.bpm = 170;
+  h.record(grid);
+  grid = h.undo(grid.cur);
+  await Characters.mods.install(demo);
+  grid = remap(grid);
+  h.remap(grid, remap);
+  h.record(grid);
+  assert.equal(grid.tracks[grid.cur].inst, "lead");
+  assert.equal(grid.tracks[grid.cur].notes[0].len, 6);
+  grid = h.redo(grid.cur);
+  assert.equal(grid.bpm, 170);
+  assert.equal(grid.tracks[grid.cur].inst, "lead");
+  grid = h.undo(grid.cur);
+  grid = h.undo(grid.cur);
+  assert.equal(SongGrid.toCode(grid), original);
+  assert.ok(grid.tracks.some(t => t.char === "brean"));
+  assert.equal(h.undo(grid.cur), null);
+});
+
+test("removing a pack never restores unavailable tracks through redo", async () => {
+  const { Characters, SongGrid, parse, createGridHistory } = withStorage();
+  const remap = g => SongGrid.normalizeComp({ ...g, curChar: g.tracks[g.cur]?.char });
+  await Characters.mods.install(demo);
+  const h = createGridHistory();
+  let grid = SongGrid.normalizeComp(SongGrid.fromSong(parse("track mark lead\n0 C4")));
+  h.reset(grid);
+  grid = SongGrid.normalizeComp(SongGrid.fromSong(parse("track mark lead\n0 C4\ntrack brean kaplay\n2 G4\ntrack mark shiver\n1 G4")));
+  h.record(grid);
+  grid = h.undo(grid.cur);
+  Characters.mods.remove("brean", [SongGrid.toCode(grid)]);
+  grid = remap(grid);
+  h.remap(grid, remap);
+  const redo = h.redo(grid.cur);
+  assert.ok(redo.tracks.every(t => t.char !== "brean" && t.inst !== "shiver"));
+  assert.equal(parse(SongGrid.toCode(redo)).tracks[0].inst, "lead");
+});

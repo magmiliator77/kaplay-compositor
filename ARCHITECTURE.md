@@ -6,6 +6,12 @@
 
 Start with [MODS.md](MODS.md). The panel in js/mod-panel.js uses js/mods.js to validate, persist and install data before refreshing the editor. Startup restores packs before songs.
 
+### Editing a pack during a song
+
+Opening Mods pauses the current view. The gallery and builder share one `createModPreview` instance. Its analyser reads the audio level from the synth bus, and `Stage.bounce` applies the same sprite transform as on stage. Stopping a preview disconnects the analyser.
+
+After a catalog change, `Notes.modsChanged` refreshes sprites, remaps repeated tracks and updates the undo and redo snapshots. New character IDs wait until the dialog closes or Notes opens before the strip scrolls and highlights them. Removing a pack checks both song text and notes drawn since opening the grid.
+
 ### From a recording to a note
 
 1. `js/sample-editor.js` owns the draft and waveform peaks. A generation counter ignores stale file reads when the editor closes.
@@ -65,7 +71,7 @@ those same files. No module loader, external service or installation is required
 | Transport timing | clock.js | AudioClock.start(callback), lookahead() |
 | Audio routing | play-event.js | playEvent(track, event, time, seconds, index, count, stepSeconds) |
 | Synthesis | sound-engine.js, generic-synth.js, chatter.js, bark.js, freezing-voice.js | KSound, Synth.play, Synth.preview, Synth.hush |
-| Mod builder and installation | mod-maker.js, mod-panel.js, mods.js | setupModMaker, Characters.mods |
+| Mod builder and installation | mod-maker.js, mod-panel.js, mod-preview.js, mods.js | setupModMaker, Characters.mods |
 | Code and stage | sequencer.js, code-view.js, stage.js | CodePlayer.run, CodeView.renderView, Stage.build |
 | Notes UI and playback | composer.js, notes-playback.js | Notes.open, createNotesPlayer |
 | Drafts, portable files and initialization | session.js, song-files.js, startup.js | restoreSession, SongSession.commit |

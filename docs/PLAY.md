@@ -21,6 +21,8 @@ Every `track` line names a character and an instrument. In `track mark lead`, Ma
 3. Drag right to hold a note or right-click it to remove it. Select Bag for kick, snare and hi-hat rows instead of pitches.
 4. **Play** loops the grid. **Stop** returns to the beginning. **Code** returns to the stage and starts playback when there are notes. **Close** returns without starting playback.
 
+Click **Mods** to add a character without leaving the grid. Playback pauses while you preview sounds. Press **Esc** to close the panel. The strip scrolls to the new character and briefly highlights it. Click its picture to select it, or continue on the previous track. Your undo history stays available.
+
 **Clear character** clears only the selected track. **New song** asks for a second click within two seconds. Use undo while Notes is still open.
 
 ## 3. Read the song language

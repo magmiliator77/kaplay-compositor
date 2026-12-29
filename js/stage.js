@@ -83,6 +83,9 @@ const Stage = (() => {
       stageEl.append(p); setTimeout(() => p.remove(), 900);
     }
   }
+  function bounce(img, amount) {
+    img.style.transform = `translateY(${-amount * 34}px) scale(${1 - amount * 0.25}, ${1 + amount * 0.5})`;
+  }
   function animate() {
     const now = performance.now();
     for (const a of Object.values(actors)) {
@@ -90,7 +93,7 @@ const Stage = (() => {
       a.imgs.forEach((img, v) => {
         const t = (now - a.last[v]) / 1000;
         const b = a.last[v] < 0 ? 0 : 0.3 * Math.exp(-t * 10);
-        img.style.transform = `translateY(${-b * 34}px) scale(${1 - b * 0.25}, ${1 + b * 0.5})`;
+        bounce(img, b);
         newest = Math.max(newest, a.last[v]);
       });
       if ((now - newest) / 1000 > 1.5) a.el.classList.remove("active");
@@ -102,5 +105,5 @@ const Stage = (() => {
   function showStep(step) {
     [...stepsEl.children].forEach((d, i) => d.classList.toggle("on", i === step % 64));
   }
-  return Object.freeze({ build: buildStage, hit: hitActor, showStep });
+  return Object.freeze({ build: buildStage, hit: hitActor, showStep, bounce });
 })();
