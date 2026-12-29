@@ -231,3 +231,16 @@ body.dragging::after { content: "DROP YOUR SONG"; position: fixed; inset: 0; dis
 #maker .sampleOptions label { font-size:12px; }
 #maker #crop { margin-left:auto; }
 #maker #crop:disabled { opacity:.4; }
+#packTools { padding:8px 12px; margin-bottom:12px; border:1px solid #55478b; border-radius:8px; background:#20183f; }
+#packTools .actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+#packTools .actions #entryId { flex:1 1 115px; min-width:90px; width:auto; }
+#packTools #packHint { margin:8px 0 0; }
+#maker #packId:read-only { color:var(--gold); }
+#maker #packItem { width:76%; }
+#maker #packTools button { white-space:nowrap; }
+#mods .pack[data-pack="shards-synth"] { grid-column:1/-1; }
+#packTools #packHint { overflow-wrap:anywhere; }
+@media(min-width:560px) {
+  #mods .pack[data-pack="shards-synth"] { grid-template-columns:52px minmax(0,1fr) auto; }
+  #mods .pack[data-pack="shards-synth"] > button { grid-column:auto; }
+}

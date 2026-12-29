@@ -56,7 +56,7 @@ const Stage = (() => {
       }
       const groupH = ih + Math.ceil((copies - 1) / 2) * dy;
       el.innerHTML = `<div class="group" style="position:relative;height:${groupH}px">${imgs}</div>` +
-        `<div class="name" style="font-size:${nameSize}px;margin-top:5px">${tr.char}${copies > 1 ? ` <span style="color:var(--gold)">&times;${copies}</span>` : ""}<br><span style="color:${tr.color}">${tr.inst}</span></div>`;
+        `<div class="name" style="font-size:${nameSize}px;margin-top:5px">${Characters.label(tr.char)}${copies > 1 ? ` <span style="color:var(--gold)">&times;${copies}</span>` : ""}<br><span style="color:${tr.color}">${tr.inst}</span></div>`;
       const boxW = Math.max(iw + (copies > 1 ? 2 * dx : 0), 80);
       el.style.left = x - boxW / 2 + "px";
       el.style.width = boxW + "px";

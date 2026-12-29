@@ -36,8 +36,16 @@ If you send a song to a friend, send both the `.kaplay` song and its `.json` mod
 ![Installed packs showing their pictures, instruments and separate Edit and Remove controls](docs/images/installed.png)
 
 Open **Mods → Edit** to revise an installed character, then click **Save changes**.
-Download again to update your portable copy. The visual editor supports packs
-with one character linked to one instrument. For larger packs, edit the JSON directly.
+Download again to update your portable copy.
+
+### Editing multiple sounds
+
+Choose **Instrument pack** for sounds alone or **Character pack** to include
+sprites. Enter a **Pack ID**, then enter a new item ID and click **+ Instrument**.
+Use **Edit** to select each sound, adjust its settings and click **Listen**.
+In a character pack, use **+ Character** and assign a voice to each character.
+Several characters can share the same instrument. **Download JSON** exports
+the whole pack.
 
 ## Included packs
 
@@ -57,9 +65,9 @@ To remove a pack, first save your work and open a song that does not use it.
 
 ## Missing instruments
 
-If a song calls for `glass`, installing Brean alone won't supply it. Open the
-pack JSON and look for `"id": "glass"` inside `instruments`. For the original
-Shards arrangement, import the Shards Synth JSON supplied with the song.
+For `glass`, choose **Mods → Install Shards Synth**. If the song also uses
+`shiver`, install Brean too. For other missing sounds, look for the instrument
+ID in the `instruments` array of the JSON supplied with the song.
 
 1. Open **Mods → Import JSON** in the browser where you play the song.
 2. Select the pack file. An instrument-only pack adds sounds without adding

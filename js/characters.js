@@ -15,7 +15,7 @@ const Characters = (() => {
     "pumpka": { src: "assets/sprites/pumpka.png", size: [68, 65] },
     "flowy": { src: "assets/sprites/flowy.png", size: [64, 70] },
     "mark": { src: "assets/sprites/mark.png", size: [56, 52] },
-    "cool-mark": { src: "assets/sprites/cool-mark.png", size: [50, 47] },
+    "markool": { src: "assets/sprites/markool.png", size: [56, 52], voice: "cool-mark" },
     "lamp": { src: "assets/sprites/lamp.png", size: [83, 208] },
     "bobo": { src: "assets/sprites/bobo.png", size: [62, 36] },
     "skuller": { src: "assets/sprites/skuller.png", size: [61, 65] },
@@ -44,7 +44,7 @@ const Characters = (() => {
       throw Error("Invalid character ID or missing voice for " + id);
     }
   }
-  return Object.freeze({ entries, mods, instruments, get ids() { return Object.keys(entries); }, voice, ownSound, soundName, canHold, percRows, isPerc, drums });
+  return Object.freeze({ label: id => id === "markool" ? "Markool" : id, entries, mods, instruments, get ids() { return Object.keys(entries); }, voice, ownSound, soundName, canHold, percRows, isPerc, drums });
 })();
 const SPRITES = Characters.entries;
 const COLORS = ["#ffd84d", "#4ade80", "#f9a8d4", "#93c5fd", "#fb923c", "#c4b5fd", "#f87171", "#5eead4"];

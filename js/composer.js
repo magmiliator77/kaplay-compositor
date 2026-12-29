@@ -130,8 +130,8 @@ const Notes = (() => {
       const c = document.createElement("span");
       c.dataset.char = tr.char;
       c.className = "chip" + (i === comp.cur ? " sel" : "");
-      c.title = `${tr.char}: ${soundName(tr)}` + (canHold(tr) ? " (can be held)" : " (fixed length)");
-      c.innerHTML = `<img src="${SPRITES[tr.char].src}"><span class="nm">${tr.char}</span><span class="in" style="color:${trackColor(i)}"><span>${soundName(tr)}</span>${canHold(tr) ? " &#8594;" : ""}</span>` +
+      c.title = `${Characters.label(tr.char)}: ${soundName(tr)}` + (canHold(tr) ? " (can be held)" : " (fixed length)");
+      c.innerHTML = `<img src="${SPRITES[tr.char].src}"><span class="nm">${Characters.label(tr.char)}</span><span class="in" style="color:${trackColor(i)}"><span>${soundName(tr)}</span>${canHold(tr) ? " &#8594;" : ""}</span>` +
         (tr.notes.length ? `<span class="cnt">${tr.notes.length}</span>` : "");
       c.onclick = () => {
         Synth.resume();

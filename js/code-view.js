@@ -17,7 +17,7 @@ const CodeView = (() => {
       const k = n++;
       const wrap = (cls, html) => `<span class="tok ${cls}" data-t="${k}">${html}</span>`;
       if (["track", "bpm", "steps", "seq"].includes(word)) return wrap("c-kw", word);
-      if (SPRITES[word] || INSTRUMENTS.includes(word)) return wrap("c-id", word);
+      if (word === "cool-mark" || word === "Markool" || SPRITES[word] || INSTRUMENTS.includes(word)) return wrap("c-id", word);
       if (DRUMS.includes(word)) return wrap("c-drum", word);
       if (/^[\d.\-\/]+$/.test(word)) return wrap("c-num", esc(word).replace(/([\-\/])/g, '<span class="c-op">$1</span>'));
       const [name, len] = word.split(":");

@@ -94,6 +94,12 @@ Open **Mods** from Code or Notes. Click **Listen** to watch Hulda bark or Brean 
 </tr>
 </table>
 
+**Markool** keeps the original voice. Use `track markool kaplay` in new songs.
+Older songs using `cool-mark` still open in Code and Notes.
+
+Choose **Character mod**, **Instrument pack** or **Character pack** in the
+visual builder. For the six Shards instruments, open **Mods → Install Shards Synth**.
+
 If a song reports an unknown instrument, use **Mods → Import JSON** to install
 the pack supplied with the song. [Check which pack you need](MODS.md#missing-instruments).
 

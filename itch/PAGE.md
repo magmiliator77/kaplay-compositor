@@ -15,7 +15,6 @@ Embed options
 Genre: Rhythm  (or Other)
 Tags: kaplay, kaplayjs, music, music-maker, pixel-art, sandbox, beta
 Made with (engine): KAPLAY (formerly Kaboom)
-AI generation disclosure: Yes (the code was made with Claude)
 Community: Comments
 Visibility: Draft first, test it, then Public
 

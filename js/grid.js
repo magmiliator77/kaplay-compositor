@@ -13,6 +13,10 @@ const SongGrid = (() => {
   function normalizeComp(c) {
     const full = newComp();
     if (!c) return full;
+    if (c.curChar === "cool-mark" || c.tracks?.some(t => t.char === "cool-mark")) {
+      c = { ...c, curChar: c.curChar === "cool-mark" ? "markool" : c.curChar,
+        tracks: (c.tracks || []).map(t => t.char === "cool-mark" ? { ...t, char: "markool" } : t) };
+    }
     full.bpm = c.bpm || 140;
     full.steps = c.steps || 64;
     const seen = new Set();

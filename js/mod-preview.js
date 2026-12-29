@@ -12,7 +12,9 @@ function createModPreview() {
   function play(img, sound, featured = false) {
     stop();
     Synth.resume();
-    const bpm = Notes.visible ? Notes.bpm : parse(SongSession.text).bpm;
+    let bpm = 120;
+    // A song can still reference a second pack waiting to be installed.
+    try { bpm = Notes.visible ? Notes.bpm : parse(SongSession.text).bpm; } catch {}
     const bark = sound.wave === "bark";
     const clip = sound.wave === "sample"
       ? (sound.end - sound.start) / Sample.rate * 2 ** (-sound.tune / 12) : 0;
@@ -47,5 +49,5 @@ function createModPreview() {
     }
     frame = requestAnimationFrame(animate);
   }
-  return { play, stop };
+  return { play, stop, get active() { return !!cleanup; } };
 }

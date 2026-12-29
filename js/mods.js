@@ -12,6 +12,7 @@ function createMods(entries, instrumentNames) {
   }
   function image(sprite) {
     check(typeof sprite === "string", "Missing sprite.");
+    if (sprite === "cool-mark") sprite = "markool";
     if (Object.hasOwn(builtins, sprite)) return builtins[sprite];
     const match = /^data:image\/png;base64,([A-Za-z0-9+/]+={0,2})$/.exec(sprite);
     check(match, "Use a built-in sprite or an embedded PNG.");
@@ -27,7 +28,7 @@ function createMods(entries, instrumentNames) {
   }
   function compile(list) {
     check(Array.isArray(list) && list.length <= 16, "Expected up to 16 packs.");
-    const ids = new Set(), chars = new Set(Object.keys(builtins));
+    const ids = new Set(), chars = new Set(["cool-mark", ...Object.keys(builtins)]);
     const reserved = new Set([...names, ...Object.keys(KSound.INFO)]);
     const voices = new Map(), additions = {};
     for (const pack of list) {
@@ -91,8 +92,10 @@ function createMods(entries, instrumentNames) {
     if (!original) return [...packs, pack];
     const index = packs.findIndex(p => p.id === original.id);
     check(index >= 0 && JSON.stringify(packs[index]) === JSON.stringify(original), "Pack changed. Reopen it before saving.");
-    check(pack.id === original.id && pack.characters?.length === 1 && pack.instruments?.length === 1 &&
-      pack.characters[0].id === original.characters[0].id && pack.instruments[0].id === original.instruments[0].id,
+    // Existing song references must survive a pack edit. New entries can be appended.
+    const retained = key => (original[key] || []).every(item =>
+      pack[key]?.some(next => next.id === item.id));
+    check(pack.id === original.id && retained("characters") && retained("instruments"),
       "Keep the original IDs when updating a pack.");
     return packs.map((p, i) => i === index ? pack : p);
   }

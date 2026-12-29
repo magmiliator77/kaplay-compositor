@@ -29,7 +29,7 @@
     detail("Instrument", sounds);
     const actions = document.createElement("div");
     actions.className = "actions";
-    if (chars.length === 1 && sounds.length === 1 && pack.characters[0].voice === sounds[0]) {
+    if (chars.length || sounds.length) {
       const edit = document.createElement("button");
       edit.textContent = "Edit";
       edit.setAttribute("aria-label", "Edit " + pack.id);
@@ -115,13 +115,13 @@
     const card = document.getElementById("packCard").content.firstElementChild.cloneNode(true);
     card.dataset.pack = pack.id;
     const img = card.querySelector("img");
-    img.src = pack.characters[0].sprite;
+    img.src = pack.characters?.[0]?.sprite ?? SPRITES.config.src;
     card.querySelector("h3").textContent = title;
     card.querySelector("span").textContent = description;
     const install = card.querySelector(".install");
     cards.push({ id: pack.id, title, install });
     install.onclick = () => update(async () => "Installed " + await Characters.mods.install(text));
-    card.querySelector(".listen").onclick = () => preview.play(img, pack.instruments[0], true);
+    card.querySelector(".listen").onclick = () => preview.play(img, pack.instruments.find(i => i.id === "glass") ?? pack.instruments[0], true);
     card.querySelector(".download").onclick = () => {
       const link = document.createElement("a");
       link.href = "data:application/json;charset=utf-8," + encodeURIComponent(text);
@@ -132,6 +132,7 @@
   }
   addCard("huldaPack", "Hulda", "One bark per note");
   addCard("demoPack", "Brean", "Hold a note to shiver");
+  addCard("synthPack", "Shards Synth", "6 instruments · Preview glass");
   panel.onclose = () => {
     maker.close();
     Notes.revealMods();

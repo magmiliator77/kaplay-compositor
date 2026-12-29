@@ -105,6 +105,19 @@ function withStorage() {
   app.window.localStorage = { setItem: (k,v) => data.set(k,v), getItem: k => data.get(k) };
   return app;
 }
+test("legacy tracks reopen as Markool", () => {
+  const song = grid("track cool-mark kaplay\n0 A4");
+  assert.equal(parse(SongGrid.toCode(song)).tracks[0].char, "markool");
+});
+
+test("the bundled Shards pack supplies glass", async () => {
+  const app = withStorage();
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const json = html.split('id="synthPack">')[1].split("</script>")[0];
+  await app.Characters.mods.install(json);
+  assert.doesNotThrow(() => app.parse("track markool glass\n0 A4"));
+});
+
 test("packs survive restore and protect open songs", async () => {
   const app = withStorage();
   const mods = app.Characters.mods;

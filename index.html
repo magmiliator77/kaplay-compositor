@@ -131,16 +131,35 @@ track mark lead
   <section id="maker" hidden>
     <button id="backPacks">← Mod packs</button>
     <h3>Create mod</h3>
+    <label id="kindRow">Type<select id="packKind">
+      <option value="single">Character mod</option>
+      <option value="sounds">Instrument pack</option>
+      <option value="cast">Character pack</option>
+    </select></label>
+    <div id="packTools" hidden>
+      <label>Pack ID<input id="packId" maxlength="32" spellcheck="false"></label>
+      <label>Edit<select id="packItem"></select></label>
+      <div class="actions">
+        <input id="entryId" aria-label="New item ID" placeholder="new-item-id" maxlength="32" spellcheck="false">
+        <button id="addSound">+ Instrument</button>
+        <button id="addChar">+ Character</button>
+      </div>
+      <small id="packHint"></small>
+    </div>
     <div class="identity">
       <img id="avatar" alt="Character preview">
       <div>
-        <label>Character ID<input id="modId" value="luma" maxlength="26" spellcheck="false"></label>
-        <label>Sprite<select id="modSprite"></select></label>
+        <label hidden id="playerRow">Preview with<select id="previewCharacter"></select></label>
+        <small hidden id="previewHint">This character is for preview only.</small>
+        <label id="charRow">Character ID<input id="modId" value="luma" maxlength="26" spellcheck="false"></label>
+        <label id="voiceRow" hidden>Instrument<select id="voiceId"></select></label>
+        <label id="spriteRow">Sprite<select id="modSprite"></select></label>
         <input hidden type="file" id="modFile" accept="image/png">
         <button id="uploadSprite">Use my PNG</button>
       </div>
     </div>
-    <small>Lowercase letters, digits and hyphens. Start with a letter.</small>
+    <small id="idHint">Lowercase letters, digits and hyphens. Start with a letter.</small>
+    <div id="soundTools">
     <div class="voice">
       <label>Sound<select id="modWave">
         <option value="sample">My audio</option><option value="triangle" selected>Triangle</option><option value="sine">Sine</option>
@@ -166,6 +185,7 @@ track mark lead
       <small id="clipNotice"></small>
     </div>
     <div id="sliders"></div>
+    </div>
     <div class="recipe"><code id="modCode"></code><span id="modSize"></span></div>
     <div class="actions">
       <button id="installMod" class="play">Install mod</button>
@@ -175,6 +195,63 @@ track mark lead
   </section>
   <output aria-live="polite"></output>
 </dialog>
+<script type="application/json" id="synthPack">
+{
+  "version": 1,
+  "id": "shards-synth",
+  "instruments": [
+    {
+      "id": "depth",
+      "wave": "sine",
+      "gain": 0.278,
+      "attack": 0.012,
+      "release": 0.22,
+      "reverb": 0.02
+    },
+    {
+      "id": "pulse",
+      "wave": "triangle",
+      "gain": 0.171,
+      "attack": 0.004,
+      "release": 0.064,
+      "reverb": 0.11
+    },
+    {
+      "id": "steel",
+      "wave": "sawtooth",
+      "gain": 0.076,
+      "attack": 0.016,
+      "release": 0.085,
+      "reverb": 0.24
+    },
+    {
+      "id": "glass",
+      "wave": "triangle",
+      "gain": 0.094,
+      "attack": 0.008,
+      "release": 0.28,
+      "reverb": 0.45
+    },
+    {
+      "id": "haze",
+      "wave": "sawtooth",
+      "gain": 0.039,
+      "attack": 0.26,
+      "release": 0.56,
+      "reverb": 0.63
+    },
+    {
+      "id": "flash",
+      "wave": "square",
+      "gain": 0.042,
+      "attack": 0.006,
+      "release": 0.065,
+      "reverb": 0.24
+    }
+  ],
+  "characters": []
+}
+</script>
 <script type="application/json" id="demoPack">
 {
   "version": 1,

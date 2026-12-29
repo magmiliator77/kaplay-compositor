@@ -34,6 +34,7 @@ const SongLanguage = (() => {
       if (t[0] === "bpm") { song.bpm = Number(t[1]); return; }
       if (t[0] === "steps") { song.steps = Number(t[1]); return; }
       if (t[0] === "track") {
+        if (t[1] === "cool-mark" || t[1] === "Markool") t[1] = "markool";
         if (!Object.hasOwn(SPRITES, t[1])) fail(i, `unknown character "${t[1]}". Try: ${Object.keys(SPRITES).join(", ")}`);
         if (!INSTRUMENTS.includes(t[2])) fail(i, `unknown instrument "${t[2]}". Try: ${INSTRUMENTS.join(", ")}`);
         track = { char: t[1], inst: t[2], events: [], color: COLORS[song.tracks.length % COLORS.length] };

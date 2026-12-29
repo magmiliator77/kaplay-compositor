@@ -50,8 +50,8 @@ document.getElementById("cRedo").onclick = () => moveHistory(gridHistory.redo);
   A standalone JSON pack does not require a change to the editor.
 - For a reproducible bug, include browser, operating system, steps, expected
   behavior and actual behavior. Attach a minimal original song if helpful.
-- For changes to the editor, read [Architecture](ARCHITECTURE.md) and
-  [Project guide](AGENTS.md). Use Node 18 or newer. No install step is needed.
+- For changes to the editor, read [Architecture](ARCHITECTURE.md).
+  Use Node 18 or newer. No install step is needed.
 
 ## Check a change
 
