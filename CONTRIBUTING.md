@@ -89,3 +89,7 @@ in English. Avoid generated builds and dependency folders. Preserve offline use.
 For contributed assets, document authorship, source, permission and attribution.
 Do not include secrets, private drafts or copyrighted song recreations.
 Check [third-party credits](THIRD_PARTY.md) before adding artwork or audio.
+
+## License
+
+By submitting code, you agree to make your contribution available under the [MIT License](LICENSE). Keep third-party credits with any assets you contribute.

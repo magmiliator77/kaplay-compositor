@@ -17,6 +17,8 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, f) =>
   `<script>\n${embed(read(f)).replace(/<\/script>/g, "<\\/script>")}</script>`);
 if (/(src|href)="(js|css)\//.test(html)) throw new Error("something was left out of the bundle");
 
+html += `\n<!--\n${read("LICENSE")}\nKAPLAY Crew assets: CC0 1.0 https://github.com/kaplayjs/crew\n-->\n`;
+
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(join(root, "dist/index.html"), html);
 console.log(`dist/index.html  ${Math.round(html.length / 1024)} KB`);

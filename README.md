@@ -112,4 +112,4 @@ Send the JSON alongside any song that uses it. The recipient should install the 
 
 Created by **Magma777**. KAPLAY character artwork and the Bean and Mark voice samples are credited to the **KAPLAY Crew**. This independent fan project uses plain JavaScript and browser APIs. It does not import the KAPLAY game engine.
 
-See [third-party credits](THIRD_PARTY.md) for asset sources and terms.
+The original code and documentation are available under the [MIT License](LICENSE). Keep the license notice with copies and substantial portions of the software. See [third-party credits](THIRD_PARTY.md) for asset sources and terms.
