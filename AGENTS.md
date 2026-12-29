@@ -86,8 +86,8 @@ Local revision:
 - Look: retro pixel, dark violet with gold (`#ffd84d`), as in `css/style.css`.
 - Keep it dependency-free and working as a single offline HTML file.
 - Bundled songs must be original. Do not add transcriptions of other people's songs.
-- Character art and the voices of Bean and Mark: KAPLAY Crew. Their license has
-  not been verified. Everything else is synthesized.
+- Credit KAPLAY Crew for its character art and the Bean and Mark voices.
+  See THIRD_PARTY.md before adding or redistributing assets.
 - Run `npm test` for the core regression suite. After a change, check in a real browser: play,
   pause/continue, code -> notes -> code, a long song, a minimized window, and
   `npm run build` opened from disk.

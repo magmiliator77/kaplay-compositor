@@ -15,6 +15,12 @@
 
 KAPLAY Compositor is a browser music editor by **Magma777**. Each track pairs a character with a sound. Give Bean a bass line, put Bag on drums, or let a whole row of Skullers play a chord. The editor runs locally with Canvas and Web Audio. No account or package installation is required.
 
+## <img src="assets/sprites/github.png" width="28" alt=""> Change the editor
+
+Want to improve the piano roll, add a playback control or fix a parser bug? Fork this repository and send a pull request against `main`. The [first code contribution walkthrough](CONTRIBUTING.md#a-first-code-change-to-try) shows how to wire two buttons into the existing undo history.
+
+[Set up your fork](CONTRIBUTING.md#run-your-own-copy) · [Find the right source file](CONTRIBUTING.md#where-does-my-change-belong) · [Submit a pull request](CONTRIBUTING.md#submit-a-focused-change)
+
 ## <img src="assets/sprites/mark.png" width="28" alt=""> Start the band
 
 The [itch.io beta](https://magma777.itch.io/kaplay-compositor) and the code here may differ. To try the version shown below, download the repository, extract it, and run these commands from the folder containing `package.json`. Use Node.js 18 or newer.
@@ -106,4 +112,4 @@ Send the JSON alongside any song that uses it. The recipient should install the 
 
 Created by **Magma777**. KAPLAY character artwork and the Bean and Mark voice samples are credited to the **KAPLAY Crew**. This independent fan project uses plain JavaScript and browser APIs. It does not import the KAPLAY game engine.
 
-The project license and third-party asset permissions are still under review. Please check with the maintainer before redistributing this build or its assets.
+See [third-party credits](THIRD_PARTY.md) for asset sources and terms.
