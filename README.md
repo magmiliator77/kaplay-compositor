@@ -94,6 +94,9 @@ Open **Mods** from Code or Notes. Click **Listen** to watch Hulda bark or Brean 
 </tr>
 </table>
 
+If a song reports an unknown instrument, use **Mods → Import JSON** to install
+the pack supplied with the song. [Check which pack you need](MODS.md#missing-instruments).
+
 [Build your first mod](MODS.md) · [Luma example](mods/luma.json) · [Hulda](mods/hulda.json) · [Brean](mods/brean.json)
 
 Send the JSON alongside any song that uses it. The recipient should install the pack before opening the song.

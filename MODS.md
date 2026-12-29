@@ -55,9 +55,25 @@ to this browser and site. Storage must be enabled. Keep the original JSON
 and send it with your .kaplay file. Install the pack before opening the song.
 To remove a pack, first save your work and open a song that does not use it.
 
+## Missing instruments
+
+If a song calls for `glass`, installing Brean alone won't supply it. Open the
+pack JSON and look for `"id": "glass"` inside `instruments`. For the original
+Shards arrangement, import the Shards Synth JSON supplied with the song.
+
+1. Open **Mods → Import JSON** in the browser where you play the song.
+2. Select the pack file. An instrument-only pack adds sounds without adding
+   faces to the character list.
+3. Close Mods, return to Code and click **Run**. If another ID is missing,
+   check the remaining packs supplied with the song.
+
+When sharing a song, include the JSON files for any custom sounds it uses.
+
 ## Format v1
 
 The root object has version 1 (number), an id and one or both arrays below.
+Each pack can contain 1–16 entries in total. For example, two characters
+sharing one instrument count as three entries.
 IDs start with a lowercase ASCII letter and contain up to 32 lowercase
 letters, digits or hyphens. Avoid built-in IDs. Keep IDs stable across edits.
 
