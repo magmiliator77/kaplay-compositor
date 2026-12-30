@@ -4,6 +4,9 @@
 
 <h1 align="center">KAPLAY Compositor</h1>
 <p align="center"><strong>What if KAPLAY characters could sing?</strong></p>
+
+https://github.com/user-attachments/assets/d16f82ac-cf7b-472f-a2cd-d81ce64044ba
+
 <p align="center">
   <a href="https://magma777.itch.io/kaplay-compositor">Play the itch.io beta</a> ·
   <a href="docs/PLAY.md">First song</a> ·
