@@ -1,6 +1,7 @@
 // Each editor session owns its history. Selecting a chip is not an edit.
 function createGridHistory(limit = 80) {
-  const past = [], future = [];
+  const past = [],
+    future = [];
   let current;
   const snapshot = ({ cur, ...grid }) => JSON.stringify(grid);
 
@@ -38,5 +39,11 @@ function createGridHistory(limit = 80) {
     }
     current = snapshot(grid);
   }
-  return { reset, record, remap, undo: cur => move(past, future, cur), redo: cur => move(future, past, cur) };
+  return {
+    reset,
+    record,
+    remap,
+    undo: cur => move(past, future, cur),
+    redo: cur => move(future, past, cur),
+  };
 }

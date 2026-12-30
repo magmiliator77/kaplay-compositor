@@ -6,7 +6,13 @@ import { fileURLToPath } from "node:url";
 
 const root = normalize(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const port = Number(process.argv[2]) || 8000;
-const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".wav": "audio/wav" };
+const MIME = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".png": "image/png",
+  ".wav": "audio/wav",
+};
 
 createServer(async (req, res) => {
   try {
@@ -14,7 +20,10 @@ createServer(async (req, res) => {
     const file = normalize(join(root, path.endsWith("/") ? path + "index.html" : path));
     if (!file.startsWith(root + sep)) throw new Error("outside the project");
     const data = await readFile(file);
-    res.writeHead(200, { "Content-Type": MIME[extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
+    res.writeHead(200, {
+      "Content-Type": MIME[extname(file)] || "application/octet-stream",
+      "Cache-Control": "no-store",
+    });
     res.end(data);
   } catch {
     res.writeHead(404).end("Not found");

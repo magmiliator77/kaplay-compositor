@@ -2,4 +2,6 @@ Characters.mods.restore(JSON.parse(document.getElementById("demoPack").textConte
 Notes.refreshSprites();
 restoreSession();
 // Preview the stage before starting
-try { Stage.build(parse(SongSession.text)); } catch {}
+try {
+  Stage.build(parse(SongSession.text));
+} catch {}

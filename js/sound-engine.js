@@ -401,6 +401,7 @@
   function playFM(def, note, time) {
     for (let i of [].concat(note)) fmVoice(def, i, time);
   }
+
   function fmVoice(def, freq, time) {
     let osc = actx.createOscillator();
     let osc2 = actx.createOscillator();
@@ -706,7 +707,7 @@
   // Saw through moving band-pass filters: a vowel gliding into another
   function formantVoice(
     def,
-    { f0: t, f1: n, dur: i, t0: o, formantsA: r, formantsB: u, amp: l, pan: g = 0, buzz: p = 0.5 },
+    { f0: t, f1: n, dur: i, t0: o, formantsA: r, formantsB: u, amp: l, pan: g = 0, buzz: p = 0.5 }
   ) {
     let gain = actx.createGain();
     for (let [b, G] of [
@@ -934,7 +935,7 @@
     let o = note.d * STEP_TIME;
     let r = time + o;
     let gain = actx.createGain();
-    note.n.forEach((y) => {
+    note.n.forEach(y => {
       for (let [A, b, G, d] of [
         ["sawtooth", 1, -7, 0.5],
         ["sawtooth", 1, 7, 0.5],
@@ -1363,7 +1364,7 @@
     return (await o.startRendering()).getChannelData(0);
   }
   var getLive = () => live;
-  var byId = Object.fromEntries(CHARACTERS.map((a) => [a.id, a]));
+  var byId = Object.fromEntries(CHARACTERS.map(a => [a.id, a]));
   var semitones = (a, t) => a * Math.pow(2, t / 12);
   // id: [name shown under the character, can the sound be held?]
   var INFO = {
@@ -1402,9 +1403,9 @@
         !t.voice ||
           t.buffer ||
           fetch(t.voice)
-            .then((n) => n.arrayBuffer())
-            .then((n) => a.decodeAudioData(n))
-            .then((n) => {
+            .then(n => n.arrayBuffer())
+            .then(n => a.decodeAudioData(n))
+            .then(n => {
               t.buffer = n;
             });
     }
@@ -1449,7 +1450,7 @@
             n: [l],
             d: u,
           },
-          time,
+          time
         );
       case "pull":
       case "ping":
@@ -1459,7 +1460,7 @@
             n: [l],
             d: 2,
           },
-          time,
+          time
         );
       case "gear":
         return playNote(
@@ -1468,7 +1469,7 @@
             n: [l],
             d: l < 520 ? 2 : 1,
           },
-          time,
+          time
         );
       case "hum":
         return playNote(
@@ -1478,7 +1479,7 @@
             d: u,
             to: l,
           },
-          time,
+          time
         );
       case "yeah": {
         o._say = (o._say || 0) + 1;
@@ -1496,7 +1497,7 @@
                 d: 2,
                 v: "uh",
               },
-          time,
+          time
         );
       }
       case "guitar":
@@ -1506,7 +1507,7 @@
             n: [l, l * 1.5],
             d: u,
           },
-          time,
+          time
         );
       case "lamp":
         playNote(
@@ -1516,14 +1517,14 @@
             d: u,
             v: "on",
           },
-          time,
+          time
         );
         return playNote(
           o,
           {
             v: "off",
           },
-          time + r,
+          time + r
         );
       case "nope":
         return playNote(
@@ -1532,7 +1533,7 @@
             n: [l, semitones(l, -5)],
             d: 2,
           },
-          time,
+          time
         );
       case "coins":
         return playNote(o, [l, semitones(l, 7), semitones(l, 12)], time);

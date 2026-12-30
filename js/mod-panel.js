@@ -19,6 +19,7 @@
     const name = document.createElement("strong");
     name.textContent = pack.id;
     info.append(name);
+
     function detail(label, ids) {
       if (!ids.length) return;
       const text = document.createElement("small");
@@ -33,6 +34,7 @@
       const edit = document.createElement("button");
       edit.textContent = "Edit";
       edit.setAttribute("aria-label", "Edit " + pack.id);
+
       edit.onclick = () => maker.edit(pack);
       actions.append(edit);
     }
@@ -40,13 +42,15 @@
     remove.className = "remove";
     remove.textContent = "Remove";
     remove.setAttribute("aria-label", "Remove " + pack.id);
-    remove.onclick = () => update(() => {
-      const sources = [SongSession.text];
-      if (!editor.hidden) sources.push(editor.value);
-      if (Notes.visible) sources.push(Notes.usedTracks());
-      Characters.mods.remove(pack.id, sources);
-      return "Removed " + pack.id;
-    });
+
+    remove.onclick = () =>
+      update(() => {
+        const sources = [SongSession.text];
+        if (!editor.hidden) sources.push(editor.value);
+        if (Notes.visible) sources.push(Notes.usedTracks());
+        Characters.mods.remove(pack.id, sources);
+        return "Removed " + pack.id;
+      });
     actions.append(remove);
     row.append(icon, info, actions);
     return row;
@@ -62,15 +66,17 @@
     if (previous) {
       const index = packs.findIndex(p => !previous.has(p.id));
       if (index >= 0) {
-        rows[index].scrollIntoView({ block:"nearest" });
+        rows[index].scrollIntoView({ block: "nearest" });
         rows[index].classList.add("arriving");
       }
     }
+
     for (const { id, title, install } of cards) {
       install.disabled = installed.has(id);
       install.textContent = install.disabled ? "Installed" : "Install " + title;
     }
   }
+
   async function update(action) {
     try {
       preview.stop();
@@ -85,8 +91,11 @@
         renderView(SongSession.text);
         Stage.build(parse(SongSession.text));
       }
-    } catch (e) { status.textContent = e.message; }
+    } catch (e) {
+      status.textContent = e.message;
+    }
   }
+
   function open() {
     if (Notes.visible) Notes.pause();
     else CodePlayer.pause();
@@ -97,8 +106,10 @@
   }
   document.getElementById("modsBtn").onclick = open;
   document.getElementById("cMods").onclick = open;
+
   panel.onkeydown = e => e.stopPropagation();
   panel.querySelector("#importPack").onclick = () => picker.click();
+
   picker.onchange = async () => {
     const file = picker.files[0];
     picker.value = "";
@@ -106,9 +117,12 @@
     try {
       if (file.size > 768 * 1024) throw Error("Maximum pack size is 768 KiB.");
       const text = await file.text();
-      update(async () => "Installed " + await Characters.mods.install(text));
-    } catch (e) { status.textContent = e.message; }
+      update(async () => "Installed " + (await Characters.mods.install(text)));
+    } catch (e) {
+      status.textContent = e.message;
+    }
   };
+
   function addCard(source, title, description) {
     const text = document.getElementById(source).textContent.trim();
     const pack = JSON.parse(text);
@@ -120,8 +134,11 @@
     card.querySelector("span").textContent = description;
     const install = card.querySelector(".install");
     cards.push({ id: pack.id, title, install });
-    install.onclick = () => update(async () => "Installed " + await Characters.mods.install(text));
-    card.querySelector(".listen").onclick = () => preview.play(img, pack.instruments.find(i => i.id === "glass") ?? pack.instruments[0], true);
+
+    install.onclick = () =>
+      update(async () => "Installed " + (await Characters.mods.install(text)));
+    card.querySelector(".listen").onclick = () =>
+      preview.play(img, pack.instruments.find(i => i.id === "glass") ?? pack.instruments[0], true);
     card.querySelector(".download").onclick = () => {
       const link = document.createElement("a");
       link.href = "data:application/json;charset=utf-8," + encodeURIComponent(text);
@@ -133,6 +150,7 @@
   addCard("huldaPack", "Hulda", "One bark per note");
   addCard("demoPack", "Brean", "Hold a note to shiver");
   addCard("synthPack", "Shards Synth", "6 instruments · Preview glass");
+
   panel.onclose = () => {
     maker.close();
     Notes.revealMods();
